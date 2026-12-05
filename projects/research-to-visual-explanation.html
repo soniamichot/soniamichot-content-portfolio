@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Research to Visual Explanation — Sonia Michot Roberto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --sidebar-bg: #EEEAE3;
+    --ink: #191A18;
+    --ink-soft: #62615C;
+    --line: #DCD6CB;
+    --accent: #A34F36;
+    --accent-soft: #ECDACD;
+    --max-text: 680px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.65; }
+  .page { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 6rem 1.5rem; }
+  .back-link { display: inline-block; color: var(--ink-soft); text-decoration: none; font-size: 0.85rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; color: var(--ink); line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem 0; }
+  h2 { font-size: 1.3rem; margin: 2.75rem 0 0.9rem 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.25rem; }
+  .tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--accent); background: var(--accent-soft); padding: 0.2rem 0.55rem; border-radius: 3px; }
+  p { color: var(--ink-soft); max-width: var(--max-text); margin: 0 0 1.1rem 0; }
+  strong { color: var(--ink); }
+  a { color: var(--accent); }
+  figure { margin: 1.5rem 0 2rem 0; }
+  figure img { width: 100%; display: block; mix-blend-mode: multiply; background: transparent; border: none; }
+  figcaption { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--ink-soft); margin-top: 0.6rem; }
+  blockquote { margin: 1.25rem 0; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 3px solid var(--line); max-width: var(--max-text); color: var(--ink-soft); font-style: italic; }
+  .equation { font-family: 'Fraunces', Georgia, serif; font-size: 1.1rem; background: var(--sidebar-bg); border-radius: 4px; padding: 1rem 1.25rem; margin: 1.25rem 0; overflow-x: auto; white-space: nowrap; color: var(--ink); }
+  .eq-no { float: right; color: var(--ink-soft); }
+  .plain { background: var(--sidebar-bg); border-left: 3px solid var(--accent); padding: 0.9rem 1.1rem; max-width: var(--max-text); margin: 1.25rem 0; }
+  .plain p { margin: 0 0 0.6rem 0; }
+  .plain p:last-child { margin: 0; }
+  .plain .label { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .item { margin: 0 0 3rem 0; }
+  .item h2 { margin-top: 0; }
+  .ref { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--ink-soft); margin-top: -0.6rem; }
+  .zoom { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0 2.5rem 0; }
+  .zoom .wide { grid-column: 1 / -1; }
+  .zoom figure { margin: 0 0 0.75rem 0; }
+  .zoom h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 0.5rem 0; }
+  .zoom p { font-size: 0.95rem; }
+  .zoom .fit img { height: 260px; object-fit: contain; }
+  @media (max-width: 640px) { .zoom { grid-template-columns: 1fr; } .zoom .fit img { height: auto; } }
+  .credit { font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a class="back-link" href="../index.html">← Back to portfolio</a>
+
+  <h1>From Research to Visual Explanation</h1>
+  <div class="tags">
+    <span class="tag">#scientific-communication</span>
+    <span class="tag">#visual-explanation</span>
+  </div>
+
+  <p>
+    A selection of figures from my research on virtual aggregates, each explained in plain language. I wrote the paper and created the figures.
+  </p>
+
+  <h2>How a virtual stone is made</h2>
+  <figure>
+    <img src="../assets/images/generation-process-diagram.png" alt="Flow diagram of the virtual particle generation process in three stages: create irregular particles, adjust size and shape, and tune the noise settings.">
+    <figcaption>Flow diagram of the virtual particle generation process. Redrawn from my PhD thesis, University of Nottingham (2022).</figcaption>
+  </figure>
+  <p>The software makes virtual stones in three stages: it creates an irregular particle, adjusts its size and shape to match real aggregate measurements, and tunes the noise settings until the virtual sample matches the real one. Three steps of the diagram are shown in more detail below.</p>
+
+  <div class="zoom">
+    <div class="wide">
+      <h3>Create irregular particles</h3>
+      <figure>
+        <img src="../assets/images/fig2-dented-particle.png" alt="A sphere, multiplied by a noise pattern, gives a dented particle with a complex shape.">
+        <figcaption>Fig. 2. (a) Spherical density matrix, (b) Perlin noise matrix, (c) particle with complex shape.</figcaption>
+      </figure>
+      <p>A perfect sphere is combined with a smooth random pattern, called Perlin noise, to create a particle with natural-looking dents.</p>
+    </div>
+    <div class="fit">
+      <h3>Delete stones with errors</h3>
+      <figure>
+        <img src="../assets/images/fig3-realistic-vs-unrealistic.png" alt="Two virtual stones: one with excessive irregularity and a hole, and one with a realistic shape.">
+        <figcaption>Fig. 3. Un-realistic and realistic aggregates.</figcaption>
+      </figure>
+      <p>If the deformation is too strong, the stone gets holes that do not exist in nature. The software detects these stones and deletes them.</p>
+    </div>
+    <div class="fit">
+      <h3>Adjust size and shape</h3>
+      <figure>
+        <img src="../assets/images/fig4-shape-factors.png" alt="Side, front and plan views of a virtual stone, and a diagram of its outline showing the major Feret, minor Feret and perimeter.">
+        <figcaption>Fig. 4. Views of a virtual stone and its shape factors.</figcaption>
+      </figure>
+      <p>Each stone is viewed from three sides and its outline is measured. The longest and shortest widths (major and minor Feret) show if a stone is long and flat or compact. The stone is then rescaled to match real measurements.</p>
+    </div>
+  </div>
+
+  <h2>Do the stones pack like real ones?</h2>
+  <figure>
+    <img src="../assets/images/fig10-simulation-vs-experiment.png" alt="A chart of air void content against height for a simulated and an experimental sample, next to images of both samples.">
+    <figcaption>Fig. 10. Vertical distribution of air voids in a simulated and an experimental pack of G2 aggregates.</figcaption>
+  </figure>
+  <p>Once the stones are realistic, they are packed together in the simulation. The chart compares a simulated sample with a real one and shows how much empty space (air voids) there is at each height. Both lines follow a similar pattern, so the simulation reproduces how the real stones pack.</p>
+
+  <p class="credit">
+    Figures 2, 3, 4 and 10: Michot-Roberto, S., Garcia-Hernández, A., Dopazo-Hilario, S., Dawson, A. (2021). The spherical primitive and perlin noise method to recreate realistic aggregate shapes. <em>Granular Matter</em> 23, 41. Published under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> licence. Figures cropped from the original pages. <a href="https://doi.org/10.1007/s10035-021-01105-6" target="_blank" rel="noopener">Read the full paper</a>.
+  </p>
+
+</div>
+</body>
+</html>

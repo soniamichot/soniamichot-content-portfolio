@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Software: Guided Demo and User Manual — Sonia Michot Roberto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --sidebar-bg: #EEEAE3;
+    --ink: #191A18;
+    --ink-soft: #62615C;
+    --line: #DCD6CB;
+    --accent: #A34F36;
+    --accent-soft: #ECDACD;
+    --max-text: 680px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem 1.5rem;
+  }
+  .back-link {
+    display: inline-block;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+  }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; color: var(--ink); line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem 0; }
+  h2 { font-size: 1.3rem; margin: 2.75rem 0 0.9rem 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.25rem; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  p { color: var(--ink-soft); max-width: var(--max-text); margin: 0 0 1.1rem 0; }
+  strong { color: var(--ink); }
+
+  figure { margin: 1.5rem 0 2rem 0; }
+  figure img {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  figcaption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    margin-top: 0.6rem;
+  }
+
+  .note {
+    background: var(--sidebar-bg);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 1.5rem 0;
+  }
+
+  ul { color: var(--ink-soft); max-width: var(--max-text); padding-left: 1.2rem; }
+  li { margin-bottom: 0.4rem; }
+
+  video { width: 100%; display: block; border: 1px solid var(--line); border-radius: 4px; background: #000; }
+  .btn {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.45rem 0.9rem;
+    text-decoration: none;
+    margin: 0.25rem 0 1.25rem 0;
+  }
+  .btn:hover { background: var(--accent-soft); }
+  details { max-width: var(--max-text); margin: 0 0 1.5rem 0; color: var(--ink-soft); }
+  summary { cursor: pointer; font-size: 0.92rem; color: var(--ink); margin-bottom: 0.6rem; }
+  details ul { padding-left: 1.2rem; }
+  .lang-switch { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.9rem 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .lang-switch button {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+  }
+  .lang-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a class="back-link" href="../index.html">← Back to portfolio</a>
+
+  <h1>Scientific Software: Guided Demo and User Manual</h1>
+  <div class="tags">
+    <span class="tag">#user-manual</span>
+    <span class="tag">#demo-video</span>
+    <span class="tag">#scientific-communication</span>
+    <span class="tag">#bilingual-content</span>
+  </div>
+
+  <h2>Context</h2>
+  <p>
+    During my research at the University of Nottingham, as part of an industry-sponsored project, I contributed to the development of a Unity3D-based tool that generates virtual aggregates and simulates their packing to predict air void content before laboratory testing.
+  </p>
+  <p>
+    This page presents two complementary resources for the tool's end users: technical staff from the industry sponsor and researchers who would continue working with the tool. The end-user manual I wrote explains how to configure the simulation engine and create new stone types. The guided demo video shows how to set up and run a complete simulation.
+  </p>
+
+  <h2>My role</h2>
+  <ul>
+    <li><strong>Features and usability:</strong> I took part in meetings to define the software's features, and I tested the user interface, suggesting improvements to make it more intuitive.</li>
+    <li><strong>Testing and troubleshooting:</strong> I modified software components and configurations (scripts and prefabs) to test changes, identify issues and report bugs.</li>
+    <li><strong>Research and simulation:</strong> I researched different simulation methods, developed a Unity3D model to generate virtual aggregates with realistic shapes, and tuned the physics engine to simulate aggregate compaction.</li>
+    <li><strong>Experimental work and validation:</strong> I compared simulation results with experimental data to assess the model's accuracy.</li>
+    <li><strong>Documentation and communication:</strong> I wrote the end-user manual, created the guided demo video, and wrote progress reports for the industry sponsor throughout the project.</li>
+  </ul>
+
+  <h2>Guided demo video</h2>
+  <p>
+   A short guided demo with on-screen captions. It guides users through the software's main workflow.
+  </p>
+  <div class="lang-switch" role="group" aria-label="Choose the video language">
+    <span>Language:</span>
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="es" aria-pressed="false">Español</button>
+  </div>
+  <video id="demo-video" controls preload="metadata" playsinline poster="../assets/videos/demo-poster.jpg">
+    <source src="../assets/videos/demo-en.mp4" type="video/mp4">
+    Your browser does not support embedded video. The transcript of the on-screen captions is below.
+  </video>
+  <noscript>
+    <p>Watch the video: <a href="../assets/videos/demo-en.mp4">English</a> · <a href="../assets/videos/demo-es.mp4">Español</a></p>
+  </noscript>
+  <p class="note">
+    The original demo was created in English. I later adapted the on-screen text into Spanish, focusing on natural wording rather than a literal translation.
+  </p>
+  <p class="note">
+    This is a short version of the original demo video, which covered all the software's features. Some content has been omitted to keep the video concise and for copyright reasons. Values shown come from an example simulation and are not validated experimental results.  </p>
+
+  <details>
+    <summary>Transcript of the on-screen captions (English version)</summary>
+    <ul>
+      <li><strong>Step 1.</strong> Choose an aggregate from the library.</li>
+      <li><strong>Generate sample.</strong> Generate a sample of the selected aggregate.</li>
+      <li><strong>Why it matters.</strong> Gradation and particle shape influence aggregate behaviour.</li>
+      <li><strong>Stone properties.</strong> Each aggregate has its own size and shape, based on real data.</li>
+      <li><strong>Range of sizes.</strong> From fine particles to coarse stones.</li>
+      <li><strong>Range of shapes.</strong> From angular to more rounded stones.</li>
+      <li><strong>Step 2.</strong> Build your mix.</li>
+      <li><strong>Mass (%).</strong> Set the mass percentage of each aggregate.</li>
+      <li><strong>Bitumen (%).</strong> Set the bitumen percentage for your mix.</li>
+      <li><strong>Step 3.</strong> Create the virtual mixture.</li>
+      <li><strong>Generation progress.</strong> Each aggregate shows its completion (%).</li>
+      <li><strong>Step 4.</strong> Compact your aggregate sample.</li>
+      <li><strong>Air void content (%).</strong> Predicted from the mixture's volumetric properties.</li>
+      <li><strong>Compaction.</strong> Force increases progressively up to a maximum pressure.</li>
+      <li><strong>Predicted air void content (%).</strong> 14.8%</li>
+      <li><strong>3D view.</strong> Rotate the sample to inspect it.</li>
+      <li><strong>Closing message.</strong> Predict air voids virtually, before lab testing.</li>
+    </ul>
+  </details>
+
+  <h2>End-user manual</h2>
+  <p>
+    The manual guides users through configuring the physics engine, creating virtual stones and running simulations. It combines step-by-step instructions, annotated screenshots and technical explanations, helping users understand each setting and make informed choices.
+  </p>
+  </p>
+  <a class="btn" href="../assets/docs/manual-excerpt.pdf" target="_blank" rel="noopener">Open the manual excerpt (PDF, 6 pages)</a>
+  <p class="note">
+    The PDF contains selected sections from the original manual. Sponsor-specific names and local file paths are blurred in the screenshots 
+  </p>
+
+</div>
+
+<script>
+  const video = document.getElementById('demo-video');
+  const videos = { en: '../assets/videos/demo-en.mp4', es: '../assets/videos/demo-es.mp4' };
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+      video.pause();
+      video.querySelector('source').src = videos[btn.dataset.lang];
+      video.load();
+    });
+  });
+</script>
+</body>
+</html>
