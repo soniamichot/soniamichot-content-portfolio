@@ -92,54 +92,42 @@
 
   <a class="back-link" href="../index.html">← Back to portfolio</a>
 
-  <h1>API Documentation — OIDC/JWT Authentication via Keycloak</h1>
+  <h1>API Documentation — Administrator Guide Excerpt</h1>
   <div class="tags">
     <span class="tag">#api</span>
-    <span class="tag">#oidc</span>
     <span class="tag">#rest</span>
+    <span class="tag">#oidc</span>
     <span class="tag">#auth</span>
-    <span class="tag">#sso</span>
   </div>
 
   <h2>Context</h2>
   <p>
-    As part of an Administrator Guide for a telecom/network performance management platform, I wrote the API documentation chapter covering authentication and the use of the platform's REST APIs to manage system data.
-  </p>
-  <p>
-    The audience was support engineers and administrators working directly with the API.
+    As part of an Administrator Guide for a telecom/network performance management platform, I wrote the API documentation chapter. It explains how to authenticate (OIDC/JWT via Keycloak) and how to use the platform's REST APIs, with a reference for each endpoint: purpose, HTTP method, request body and response codes. The audience was support engineers and administrators working directly with the API.
   </p>
 
   <h2>My role</h2>
   <p>
-    I wrote the chapter independently, covering both the authentication workflow and the endpoint reference. To document the authentication flow, I first researched how Keycloak works as an OIDC provider — how it handles identity and issues JWT tokens.
+    I wrote the chapter independently. To document the authentication flow, I first researched how Keycloak works as an OIDC provider and how it issues JWT tokens.
   </p>
 
-  <h2>Authentication workflow</h2>
+  <h2>Sample pages</h2>
   <p>
-    The chapter explains what OIDC and JWTs are, how Keycloak is used as the OIDC provider, and the two-step workflow administrators follow to authenticate: creating an OIDC client and obtaining an authentication token.
+    Five pages from the guide: how to enable API access, how to use the API, and one page of the endpoint reference.
   </p>
-  <figure>
-    <img src="../assets/images/api-auth-workflow.png" alt="Documentation excerpt explaining OIDC/JWT authentication and the 2-step workflow for enabling API access">
-    <figcaption>Excerpt — "Enabling Access to Acme APIs" (product and module names genericized)</figcaption>
-  </figure>
-
-  <h2>Documenting an endpoint</h2>
-  <p>
-    For each API resource, I documented the available endpoints, including their purpose, HTTP method, request body, and response codes. Where relevant, I also included prerequisites and links to the OpenAPI specification.
+  <a class="btn" href="../assets/docs/api-documentation-excerpt.pdf" target="_blank" rel="noopener">Open the API documentation excerpt (PDF)</a>
+  <p class="note">
+    Selected pages from an administrator guide I wrote. Product and company names have been blurred.
   </p>
-  <figure>
-    <img src="../assets/images/api-filters-merged.png" alt="Documentation excerpt for the POST /filters endpoint, showing the JSON request body and response codes">
-    <figcaption>Excerpt — "Filters API endpoints" section, showing the POST /filters reference (endpoint names and sample IDs genericized)</figcaption>
-  </figure>
 
   <div class="note">
-   The endpoint reference follows an OpenAPI/Swagger-style structure. The mockup below shows the same structure using placeholder company and endpoint names, since the real specification reflects internal product details that can't be shared publicly.
+   The real endpoint reference follows an OpenAPI/Swagger-style structure. The mockup below shows the same structure with placeholder names, since the real specification reflects internal product details that can't be shared publicly.
 
   <figure>
     <img src="../assets/images/api-mockup-screenshot.png" alt="Generic mockup of a Swagger-style API reference page, showing grouped endpoints with color-coded HTTP methods">
-    <figcaption>Mockup — generic API reference view (placeholder company and endpoint names, structure matches the real documentation)</figcaption>
+    <figcaption>Mockup — generic API reference view (placeholder company and endpoint names)</figcaption>
   </figure>
   </div>
+
 
   <h2>Result</h2>
   <p>
