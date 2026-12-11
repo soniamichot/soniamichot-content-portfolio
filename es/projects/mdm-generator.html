@@ -156,15 +156,15 @@
 
   <h2>Contexto</h2>
   <p>
-    Los datos de referencia de la plataforma estaban documentados en dos archivos de Excel distintos que, con el tiempo, se habían quedado incompletos y solapados. Descubrí esta carencia al revisar un ticket sin asignar: era documentación que normalmente mantienen los desarrolladores y no los redactores técnicos. Para comprobar si existía una tabla, qué campos requería o cuáles eran opcionales, había que cruzar a mano los dos archivos.
+    Los datos de referencia de la plataforma estaban documentados en dos archivos de Excel distintos que, con el tiempo, habían quedado incompletos y contenían información duplicada. Detecté este problema al revisar un ticket sin asignar: se trataba de documentación que normalmente mantenían los desarrolladores. Comprobar la existencia de una tabla y sus campos obligatorios y opcionales requería consultar y comparar ambos archivos manualmente.
   </p>
   <p>
-    Consolidé ambos en un único catálogo de 149 tablas y creé un script de Python que genera, a partir de ese Excel, una referencia HTML independiente y con búsqueda. El resultado es una referencia que se puede usar en el día a día, sin necesidad de ejecutar el script.
+    Consolidé ambos archivos en un único catálogo de 149 tablas y desarrollé un script en Python que genera, a partir del archivo Excel, una página HTML independiente con función de búsqueda. El resultado es una herramienta de consulta para el día a día que no requiere ejecutar el script.
   </p>
 
   <h2>Mi rol</h2>
   <p>
-    Desarrollé la lógica de limpieza de datos para resolver las inconsistencias de los archivos originales: asociar nombres de hoja que no coincidían, gestionar valores incompletos y excluir el contenido de uso interno. Usé ayuda de IA para implementar y perfeccionar el código en Python.
+    Diseñé la lógica para depurar los datos de los archivos originales: emparejar hojas que tenían nombres distintos, gestionar los datos que faltaban y excluir el contenido de uso interno. Utilicé IA para implementar y perfeccionar el código en Python.
   </p>
 
   <div class="callout">
@@ -173,10 +173,10 @@
 
   <h2>Asociar nombres de hoja que no coinciden</h2>
   <p>
-    Las pestañas del Excel de origen no siempre coinciden con los nombres de tabla del catálogo, ya sea por el límite de longitud de las pestañas de Excel o por una nomenclatura incoherente a lo largo del tiempo. Una hoja específica, _Lists, contiene la correspondencia, de modo que el script no tiene que adivinar.
+    Las pestañas del archivo Excel de origen no siempre coinciden con los nombres de las tablas del catálogo, ya sea por el límite de longitud de los nombres de las pestañas o por cambios en la nomenclatura a lo largo del tiempo. Una hoja específica, _Lists, contiene la correspondencia entre ambos nombres, por lo que el script no tiene que deducirla.
   </p>
   <p>
-    El script lee primero la correspondencia y la usa siempre que un nombre de hoja tiene un nombre de catálogo asociado. Para las hojas sin correspondencia, usa el nombre de la hoja tal cual.
+    El script consulta primero la tabla de correspondencias y utiliza el nombre de catálogo indicado para cada hoja. Si una hoja no aparece en esa tabla, conserva su nombre original.
   </p>
 
   <div class="code-label">excel_to_html.py</div>
@@ -199,7 +199,7 @@ for sheet_name in excel_file.sheet_names:
 
   <h2>Excluir el contenido de uso interno</h2>
   <p>
-    Algunas tablas de referencia son solo para uso interno y no deben aparecer en el catálogo publicado. En lugar de mantener una lista de exclusión aparte, el script consulta la columna Audience de la hoja Catalog y omite cualquier tabla marcada como static-internal.
+    Algunas tablas de referencia son solo de uso interno y no deben aparecer en el catálogo publicado. En lugar de mantener una lista independiente de tablas que excluir, el script comprueba el valor de la columna Audience en la hoja Catalog y omite las tablas marcadas como static-internal.
   </p>
 
   <div class="code-label">excel_to_html.py</div>
@@ -223,7 +223,7 @@ for sheet_name in excel_file.sheet_names:
 
   <h2>Resultado</h2>
   <p>
-    El catálogo generado es un archivo HTML independiente, con búsqueda por nombre de tabla, nombre de tabla MDM o descripción. Cada tabla tiene su propia tarjeta, con un enlace a las definiciones completas de sus campos. No hace falta servidor ni base de datos: cualquiera puede abrirlo directamente en un navegador.
+    El catálogo generado es un archivo HTML independiente que permite buscar tablas por su nombre o por su descripción. Cada tabla aparece en una tarjeta con un enlace a la definición de sus campos. No hace falta servidor ni base de datos: cualquiera puede abrirlo directamente en un navegador.
   </p>
 
   <a class="live-demo-link" href="../../assets/demos/mdm-catalog-demo.html" target="_blank" rel="noopener">Ver demo en vivo (en inglés) →</a>

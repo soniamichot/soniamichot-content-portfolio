@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramientas de calidad del contenido — Sonia Michot Roberto</title>
+<link rel="alternate" hreflang="en" href="https://soniamichot.github.io/soniamichot-content-portfolio/projects/content-quality-tooling.html">
+<link rel="alternate" hreflang="es" href="https://soniamichot.github.io/soniamichot-content-portfolio/es/projects/content-quality-tooling.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script>hljs.highlightAll();</script>
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --sidebar-bg: #EEEAE3;
+    --ink: #191A18;
+    --ink-soft: #62615C;
+    --line: #DCD6CB;
+    --accent: #A34F36;
+    --accent-soft: #ECDACD;
+    --max-text: 680px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 6rem 1.5rem; }
+  .back-link {
+    display: inline-block;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+  }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; color: var(--ink); line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem 0; max-width: 780px; }
+  h2 { font-size: 1.3rem; margin: 2.75rem 0 0.9rem 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.25rem; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  p { color: var(--ink-soft); max-width: var(--max-text); margin: 0 0 1.1rem 0; }
+  strong { color: var(--ink); }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; }
+
+  .code-block { border-radius: 6px; overflow: hidden; margin: 0 0 2rem 0; }
+  .code-block pre { margin: 0; }
+  .code-block code {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 0.78rem !important;
+    line-height: 1.55 !important;
+    padding: 1.1rem 1.3rem !important;
+    display: block;
+    overflow-x: auto;
+  }
+  .code-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--ink-soft); margin: 0 0 0.5rem 0; }
+
+  .callout {
+    background: var(--sidebar-bg);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 1.5rem 0;
+    max-width: var(--max-text);
+  }
+
+  ul { color: var(--ink-soft); max-width: var(--max-text); padding-left: 1.2rem; }
+  li { margin-bottom: 0.4rem; }
+
+  /* ---------- Top bar + language switch ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .topbar .back-link { margin-bottom: 0; }
+  .lang-switch { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); margin: 0; white-space: nowrap; }
+  .lang-switch a { text-decoration: none; }
+  .lang-switch a:hover { text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← Volver al portfolio</a>
+    <p class="lang-switch" aria-label="Idioma"><a href="../../projects/content-quality-tooling.html" lang="en" hreflang="en">EN</a> | <span aria-current="true">ES</span></p>
+  </div>
+
+  <h1>Herramientas de calidad del contenido</h1>
+  <div class="tags">
+    <span class="tag">#powershell</span>
+    <span class="tag">#python</span>
+    <span class="tag">#automatización</span>
+  </div>
+
+  <h2>Contexto</h2>
+  <p>
+    Algunos problemas de calidad de la documentación solo se hacían visibles durante el proceso de publicación: referencias cruzadas internas en PDF que no funcionaban como se esperaba y problemas de Unicode y de codificación introducidos durante las migraciones de contenido.
+  </p>
+  <p>
+    Creé dos pequeñas herramientas en PowerShell y Python para detectar y corregir estos problemas, ya que revisar a mano decenas de guías no era viable.
+  </p>
+
+  <h2>Mi rol</h2>
+  <p>
+    Identifiqué ambos problemas, investigué sus causas mediante pruebas y desarrollé de forma independiente las dos herramientas, con ayuda de IA para el código.
+  </p>
+
+  <h2>Validación de referencias cruzadas</h2>
+  <p>
+    Algunas referencias cruzadas internas funcionaban correctamente en Confluence pero, tras exportar a PDF, abrían la página de Confluence en lugar de la sección correspondiente del PDF. Es un comportamiento documentado de la exportación de Confluence que afecta a los enlaces internos y a los enlaces de anclaje.
+  </p>
+  <p>
+    Creé una herramienta en PowerShell que analiza el HTML exportado en busca de enlaces que apuntan por error a Confluence. También la adapté para analizar los PDF exportados, de modo que el mismo problema se pueda comprobar antes y después de la exportación.
+  </p>
+  <p>
+    Tras validar el planteamiento, incorporé la comprobación del HTML al flujo de trabajo habitual para detectar los enlaces afectados antes de generar los PDF.
+  </p>
+
+  <svg width="100%" viewBox="0 0 680 230" role="img" style="max-width:var(--max-text); display:block; margin-bottom:1.5rem;">
+    <title>Comportamiento de las referencias cruzadas al exportar</title>
+    <desc>Una referencia cruzada creada en Confluence, una vez exportada a PDF, abre la página de Confluence en el navegador (el error) o salta a la sección correcta dentro del PDF (la solución), según cómo se haya creado el enlace.</desc>
+    <defs>
+      <marker id="cq-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <rect x="215" y="10" width="250" height="50" rx="6" fill="var(--sidebar-bg)" stroke="var(--line)" stroke-width="1"/>
+    <text x="340" y="40" text-anchor="middle" font-family="IBM Plex Sans" font-size="14" font-weight="500" fill="var(--ink)">Referencia cruzada de Confluence</text>
+    <line x1="340" y1="60" x2="340" y2="86" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#cq-arrow)"/>
+    <rect x="250" y="90" width="180" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+    <text x="340" y="115" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="var(--accent)">Exportación a PDF</text>
+
+    <line x1="340" y1="130" x2="340" y2="152" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#cq-arrow)"/>
+
+    <text x="340" y="172" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="#B0463A">❌ Resultado real: abre la página de Confluence</text>
+    <text x="340" y="194" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-soft)">frente a</text>
+    <text x="340" y="216" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="#3F7A4F">✅ Resultado esperado: salta a la sección del PDF</text>
+  </svg>
+
+  <div class="code-label">La lógica central de detección:</div>
+<div class="code-block"><pre><code class="language-powershell">$confluenceLinkPattern = 'href="(https://[^"]*\.atlassian\.net/wiki/[^"]+)"'</code></pre></div>
+
+  <div class="callout">
+    Encontrar el problema fue solo una parte del trabajo. Probé distintos enfoques para dar con una solución fiable y documenté los resultados en el informe que genera la herramienta.
+  </div>
+
+  <h2>Limpieza de Unicode y de codificación</h2>
+  <p>
+    El contenido migrado entre plataformas a veces contenía caracteres dañados por problemas de codificación. Estos errores, que suelen aparecer como mojibake, eran difíciles de identificar y corregir a mano en grandes volúmenes de contenido. Creé una herramienta en Python que usa la API REST de Confluence para encontrar y limpiar estos patrones en un espacio o en todo un árbol de páginas.
+  </p>
+  <p>
+    Como la herramienta escribe los cambios en páginas reales de Confluence, la seguridad fue una prioridad. Un modo de simulación (dry-run) muestra una vista previa de cada cambio antes de aplicarlo, y un paso de protección evita que los reemplazos de texto afecten a los bloques de código, los paneles y otras macros estructuradas.
+  </p>
+
+  <div class="code-label">Comprobaciones de seguridad del script de limpieza</div>
+<div class="code-block"><pre><code class="language-python">DRY_RUN = True  # ALWAYS start with True — review the printed preview
+                 # of every change before ever setting this to False.
+
+# Confluence storage format tags to protect from replacement
+PROTECTED_TAGS = [
+    (..., "code macro"),
+    (..., "panel macro"),
+    (..., "inline code"),
+    (..., "pre block"),
+]</code></pre></div>
+
+  <h2>Resultado</h2>
+  <p>
+    Las dos herramientas convirtieron comprobaciones de calidad manuales en comprobaciones repetibles, que se pueden ejecutar sobre un conjunto completo de documentación en cuestión de minutos: una detecta referencias cruzadas rotas antes de exportar a PDF y la otra limpia problemas de codificación sin alterar el contenido protegido.
+  </p>
+
+</div>
+</body>
+</html>
