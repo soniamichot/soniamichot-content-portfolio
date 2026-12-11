@@ -175,18 +175,18 @@
 
   <h2>Context</h2>
   <p>
-    Internal documentation, including release-related Excel files such as new Solution Package descriptions, was being uploaded directly to SharePoint. There was no version control, review process, or link to the  work item (user story or bug) behind the change.
+    Internal documentation was uploaded directly to SharePoint, including files that were updated with each product release. There was no version control or review process to track changes, nor any link between an update and the corresponding work item (user story or bug) in Azure DevOps or Jira.
   </p>
   <p>
     I identified this as a governance gap and built a pipeline to address it. Contributors now work in a Git repo on their own branch, with a required reviewer and a linked Azure DevOps work item. Only after changes are merged into <code>main</code> does the pipeline automatically sync the approved content to SharePoint.
   </p>
   <p>
-    SharePoint became a read-only mirror of reviewed content, rather than a place where anyone could edit files directly.
+    SharePoint became a read-only copy of reviewed content, rather than a place for editing files directly.
   </p>
 
   <h2>My role</h2>
   <p>
-   I identified the problem and designed the new documentation workflow, then independently built and maintained the pipeline. I also created a PDF guide for developers explaining the new submission process.
+    I identified the problem and designed the new documentation workflow, then independently built and maintained the pipeline. I also wrote a guide for the teams responsible for maintaining internal documentation, explaining the new publishing process
   </p>
   <p>
    I tested and validated the pipeline from its initial implementation through subsequent troubleshooting. I used AI assistance throughout the project, from building the original pipeline to diagnosing and rebuilding it after Microsoft retired the legacy authentication method it depended on.
@@ -269,7 +269,7 @@ foreach ($spFile in $spFiles) {
 
   <h2>What contributors see</h2>
   <p>
-   To submit a release-related file, a contributor creates a branch linked to the relevant Azure DevOps work item, opens a pull request, addresses any review feedback, and merges the changes. The pipeline then syncs the approved file to SharePoint automatically — no manual upload or separate publishing step.
+    To update files for a specific product release, a contributor creates a branch in Git and links it to the relevant Azure DevOps work item. They then open a pull request for review and, once approved, merge the changes into main. The pipeline automatically syncs the files to SharePoint.
   </p>
 
   <h2>Result</h2>
