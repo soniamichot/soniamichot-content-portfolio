@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sonia Michot Roberto — Technical and Scientific Writer</title>
+<link rel="alternate" hreflang="en" href="https://soniamichot.github.io/soniamichot-content-portfolio/">
+<link rel="alternate" hreflang="es" href="https://soniamichot.github.io/soniamichot-content-portfolio/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -319,7 +321,13 @@
     .nav-link { border-left: none; padding-left: 0; border-bottom: 2px solid transparent; }
     .nav-link.active { border-left-color: transparent; border-bottom-color: var(--cobalt); }
     main { padding: 2.5rem 1.5rem 4rem 1.5rem; }
+    .lang-switch { margin-top: 0; }
   }
+
+  .lang-switch { margin-top: 1.75rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); }
+  .lang-switch a { text-decoration: none; }
+  .lang-switch a:hover { text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -340,6 +348,7 @@
         <a class="nav-link" href="#work">Work</a>
         <a class="nav-link" href="#publications">Publications</a>
       </nav>
+      <p class="lang-switch" aria-label="Language"><span aria-current="true">EN</span> | <a href="es/index.html" lang="es" hreflang="es">ES</a></p>
     </div>
     <div class="sidebar-bottom">
       <a href="https://www.linkedin.com/in/sonia-michot-roberto-031b3720/">LinkedIn</a>

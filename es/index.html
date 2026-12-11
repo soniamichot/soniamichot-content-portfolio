@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonia Michot Roberto — Redacción técnica y científica</title>
+<link rel="alternate" hreflang="en" href="https://soniamichot.github.io/soniamichot-content-portfolio/">
+<link rel="alternate" hreflang="es" href="https://soniamichot.github.io/soniamichot-content-portfolio/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --sidebar-bg: #EEEAE3;
+    --paper-raised: #FFFFFF;
+    --ink: #191A18;
+    --ink-soft: #62615C;
+    --line: #DCD6CB;
+    --cobalt: #A34F36;
+    --pale-blue: #ECDACD;
+    --key-work-blue: #1f8a61;
+    --max-text: 640px;
+    --sidebar-w: 260px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0 0 0.5em 0;
+    color: var(--ink);
+  }
+
+  a {
+    color: var(--cobalt);
+    text-decoration-color: rgba(163,79,54,0.35);
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration-color: var(--cobalt); }
+  a:focus-visible, button:focus-visible, .nav-link:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 3px;
+  }
+
+  p { margin: 0 0 1em 0; color: var(--ink-soft); max-width: var(--max-text); }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- Layout shell ---------- */
+  .shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 2.5rem 1.75rem;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .sidebar-top .name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.05;
+    margin: 0 0 0.35rem 0;
+    color: var(--ink);
+  }
+
+  .sidebar-top .role {
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    margin: 0 0 2.25rem 0;
+  }
+
+  nav.toc { display: flex; flex-direction: column; gap: 0.65rem; }
+
+  .nav-link {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.92rem;
+    border-left: 2px solid transparent;
+    padding-left: 0.7rem;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .nav-link:hover { color: var(--ink); border-left-color: var(--line); }
+  .nav-link.active { color: var(--cobalt); border-left-color: var(--cobalt); }
+
+  .sidebar-bottom { font-size: 0.8rem; color: var(--ink-soft); }
+  .sidebar-bottom a { display: block; margin-bottom: 0.3rem; }
+
+  main { padding: 3.5rem 3rem 6rem 3rem; max-width: 1100px; }
+
+  section { margin-bottom: 4.5rem; scroll-margin-top: 2rem; }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--cobalt);
+    margin-bottom: 0.6rem;
+  }
+
+  
+  /* ---------- Hero ---------- */
+  .hero h1 { font-size: 2.1rem; max-width: 30ch; }
+  .hero .positioning {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 52ch;
+    margin-top: 0.75rem;
+  }
+
+    .hero .tagline {
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+
+  .hero .meta {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .meta-divider {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 1.75rem 0 1.5rem 0;
+  max-width: 52ch;
+}
+  .meta-item { margin-bottom: 0.9rem; }
+  .meta-item:last-child { margin-bottom: 0; }
+  .meta-label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--cobalt);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem 2rem;
+    margin-top: 1.5rem;
+  }
+  .skill-group .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+  }
+  .skill-group .items { font-size: 0.92rem; color: var(--ink); }
+
+  /* ---------- Work categories ---------- */
+  .category { margin-bottom: 2.75rem; }
+  .category-title {
+    font-size: 1.3rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    padding-left: 1rem;
+  }
+ .category-desc {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin: -0.5rem 0 1.5rem 0;
+  max-width: var(--max-text);
+}
+.subgroup-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 1.75rem 0 1rem 0;
+}
+.key-work-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--key-work-blue);
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+  .category-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    width: 6px;
+    height: 6px;
+    background: var(--pale-blue);
+    border: 1px solid var(--cobalt);
+    border-radius: 1px;
+  }
+
+  .project-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .project-row:last-child { border-bottom: none; }
+
+  .project-title-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .project-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .project-title a { color: inherit; text-decoration-color: rgba(163,79,54,0.35); }
+  .project-title a:hover { color: var(--cobalt); }
+
+  .project-status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .project-desc { font-size: 0.92rem; color: var(--ink-soft); max-width: var(--max-text); margin: 0; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.15rem;
+  }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--cobalt);
+    background: var(--pale-blue);
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  /* ---------- Research / Experience / Education ---------- */
+  .timeline-item { margin-bottom: 1.25rem; }
+  .timeline-item .when {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .timeline-item .what { font-family: 'Fraunces', serif; font-size: 1rem; margin: 0.15rem 0; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 820px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar {
+      position: relative;
+      height: auto;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .sidebar-top { display: flex; align-items: baseline; gap: 0.75rem; }
+    .sidebar-top .name { font-size: 1.3rem; }
+    .sidebar-top .role, .sidebar-bottom { display: none; }
+    nav.toc { flex-direction: row; flex-wrap: wrap; gap: 0 1rem; }
+    .nav-link { border-left: none; padding-left: 0; border-bottom: 2px solid transparent; }
+    .nav-link.active { border-left-color: transparent; border-bottom-color: var(--cobalt); }
+    main { padding: 2.5rem 1.5rem 4rem 1.5rem; }
+    .lang-switch { margin-top: 0; }
+  }
+
+
+  /* ---------- Language switch ---------- */
+  .lang-switch {
+    margin-top: 1.75rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  .lang-switch a { text-decoration: none; }
+  .lang-switch a:hover { text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <p class="name">Sonia Michot Roberto</p>
+      <p class="role">Redactora técnica y científica</p>
+      <nav class="toc">
+        <a class="nav-link" href="#about">Sobre mí</a>
+        <a class="nav-link" href="#skills">Competencias</a>
+        <a class="nav-link" href="#work">Proyectos</a>
+        <a class="nav-link" href="#publications">Publicaciones</a>
+      </nav>
+      <p class="lang-switch" aria-label="Idioma"><a href="../index.html" lang="en" hreflang="en">EN</a> | <span aria-current="true">ES</span></p>
+    </div>
+    <div class="sidebar-bottom">
+      <a href="https://www.linkedin.com/in/sonia-michot-roberto-031b3720/">LinkedIn</a>
+      <a href="mailto:sonieli_85@hotmail.com">Correo electrónico</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- SOBRE MÍ -->
+    <section id="about" class="hero">
+      <h1>Redacción técnica y científica</h1>
+      <p class="positioning tagline">Transformo información compleja en contenido claro · Español/Inglés</p>
+      <p class="positioning">
+      Escribo y reviso documentación técnica y contenido científico y educativo. Mi especialidad es explicar productos, sistemas y temas complejos a públicos muy distintos: desde guías de usuario y documentación para administradores o de API hasta textos en lenguaje claro para lectores no especialistas. Trabajo en inglés y en español.
+      </p>
+      <p class="positioning">
+      Trabajé como investigadora en la Universidad de Nottingham, donde me doctoré en Ingeniería Civil y participé en un proyecto financiado por empresas del sector. Esa experiencia se nota en mi forma de trabajar: contrasto la información, pruebo yo misma los procedimientos y averiguo de primera mano cómo funciona realmente cada sistema.
+      </p>
+      <p class="positioning">
+      Estuve más de cuatro años en Infovista, redactando y actualizando la documentación técnica de Ativa, una plataforma de gestión del rendimiento de redes de telecomunicaciones. Para automatizar tareas de documentación y otros procesos, utilizaba Python, PowerShell y herramientas de programación asistida por IA.
+      </p>
+      <hr class="meta-divider">
+      <div class="meta">
+        <div class="meta-item">
+          <span class="meta-label">Disponibilidad</span>
+          <span>Preferiblemente en remoto, desde Europa. Abierta a puestos híbridos con viajes ocasionales.</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">ÁREA DE EXPERIENCIA</span>
+          <span>Investigación, arquitectura de la información, diseño de procesos y automatización</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Idiomas</span>
+          <span>Inglés (nivel profesional) · Español (nativo) · Italiano (fluido) · Francés (fluido, hablado)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETENCIAS -->
+    <section id="skills">
+      <h2>Competencias</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="label">Documentación técnica</div>
+          <div class="items">Guías de instalación y actualización, configuración, administración y usuario; notas de versión; documentación de API y autenticación; resolución de problemas y documentación operativa</div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Arquitectura de la información</div>
+          <div class="items">Diseño de taxonomías, estructuración y consolidación de contenidos, gobernanza basada en etiquetas, sistemas de estilos y mapeo de formatos</div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Edición y calidad del contenido</div>
+          <div class="items">Edición estructural, lenguaje claro, precisión técnica, coherencia del contenido, validación de procedimientos</div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Sistemas de documentación y automatización</div>
+          <div class="items">Publicación en PDF (CSS3 Paged Media), automatización de la documentación, flujos de publicación CI/CD con gobernanza (Azure DevOps Repos, Pipelines, Boards)</div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Herramientas y tecnologías</div>
+          <div class="items">Confluence, MadCap Flare, FrameMaker, HTML, Markdown, Python, PowerShell, YAML, Git, Azure DevOps, API REST, programación asistida por IA</div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Sistemas documentados</div>
+          <div class="items">Kubernetes, Rancher, Istio, Docker (imágenes de contenedores), Keycloak (OIDC, IAM), Grafana</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="work">
+      <h2>Proyectos</h2>
+
+      <div class="category">
+        <h3 class="category-title">Contenido científico y formativo</h3>
+        <p class="category-desc">Comunicar conceptos científicos y técnicos mediante documentación clara, recursos visuales y materiales formativos.</p>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="key-work-badge">Proyecto clave</span>
+            <span class="project-title"><a href="projects/scientific-software-demo-manual.html">Software científico: demo guiada y documentación</a></span>
+          </div>
+          <p class="project-desc">Materiales de documentación de una herramienta basada en Unity3D que ayudé a desarrollar durante mi investigación en la Universidad de Nottingham: un vídeo de demostración guiada (en inglés y en español), secciones seleccionadas del manual de usuario y una explicación paso a paso del código. La herramienta genera áridos virtuales y simula su empaquetamiento para predecir el contenido de huecos.</p>
+          <div class="tags">
+            <span class="tag">#manual-de-usuario</span>
+            <span class="tag">#vídeo-demo</span>
+            <span class="tag">#comunicación-científica</span>
+            <span class="tag">#contenido-bilingüe</span>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="projects/research-to-visual-explanation-versionB.html">De la investigación a la explicación visual</a></span>
+          </div>
+          <p class="project-desc">Una selección de figuras creadas durante mi investigación para explicar conceptos científicos de forma visual y hacerlos comprensibles para el público general. Cada figura va acompañada de una breve explicación.</p>
+          <div class="tags"><span class="tag">#divulgación-científica</span><span class="tag">#explicación-visual</span></div>
+        </div>
+      </div>
+
+      <div class="category">
+        <h3 class="category-title">Documentación técnica</h3>
+        <p class="category-desc">Hacer que productos técnicos complejos sean más fáciles de entender y usar.</p>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="key-work-badge">Proyecto clave</span>
+            <span class="project-title"><a href="projects/api-documentation.html">Documentación de API</a></span>
+          </div>
+          <p class="project-desc">Extractos de los capítulos dedicados a la API de una guía de administración: autenticación con OIDC y tokens JWT (Keycloak), uso de la API y referencia de endpoints REST con solicitudes, respuestas y códigos de error.</p>
+          <div class="tags"><span class="tag">#api</span><span class="tag">#oidc</span><span class="tag">#rest</span><span class="tag">#auth</span><span class="tag">#sso</span></div>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="projects/troubleshooting-operations.html">Resolución de problemas y documentación operativa</a></span>
+          </div>
+          <p class="project-desc">Procedimientos de recuperación para una plataforma basada en Kubernetes: recuperar un nodo perdido con Terraform y solucionar un pod bloqueado en fase de terminación (Terminating).</p>
+          <div class="tags"><span class="tag">#resolución-de-problemas</span><span class="tag">#operaciones</span><span class="tag">#kubernetes</span></div>
+        </div>
+      </div>
+
+      <div class="category">
+        <h3 class="category-title">Arquitectura de la información y estrategia de contenidos</h3>
+        <p class="category-desc">Hacer que la información compleja sea más fácil de consultar, entender y actualizar.</p>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="key-work-badge">Proyecto clave</span>
+            <span class="project-title"><a href="projects/guide-rewrite.html">Reestructuración de guías a gran escala</a></span>
+          </div>
+          <p class="project-desc">Edición estructural de 4 guías principales (Instalación y actualización, Configuración, Preparación del emplazamiento y Notas de versión), que incluyó reorganizar los pasos y requisitos previos, revisar las referencias cruzadas y unificar la terminología.</p>
+          <div class="tags"><span class="tag">#edición</span><span class="tag">#estructura</span><span class="tag">#lenguaje-claro</span></div>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="projects/customer-portal-ia-audit.html">Arquitectura de la información y auditoría de calidad</a></span>
+          </div>
+          <p class="project-desc">Estructuración de contenidos técnicos, organización de repositorios y consolidación de información entre distintas plataformas de documentación. Evaluación de la arquitectura y auditoría de calidad de un portal de documentación para clientes.</p>
+          <div class="tags"><span class="tag">#estrategia-de-contenidos</span><span class="tag">#arquitectura-de-la-información</span><span class="tag">#auditoría-de-contenidos</span></div>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="projects/platform-migrations.html">FrameMaker → MadCap Flare → Confluence</a></span>
+          </div>
+          <p class="project-desc">Dos migraciones consecutivas entre plataformas de autoría: 7 guías de FrameMaker a MadCap Flare y, después, más de 30 guías de MadCap Flare a Confluence.</p>
+          <div class="tags"><span class="tag">#migración-de-contenidos</span><span class="tag">#mapeo-de-estilos</span><span class="tag">#herramientas-de-autoría</span></div>
+        </div>
+      </div>
+
+      <div class="category">
+        <h3 class="category-title">Sistemas de documentación y automatización</h3>
+        <p class="category-desc">Aplicar automatización y visión global de los procesos para crear flujos de documentación fiables y fáciles de mantener.</p>
+
+        <h4 class="subgroup-title">Automatización y herramientas</h4>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="key-work-badge">Proyecto clave</span>
+            <span class="project-title"><a href="projects/mdm-generator.html">Generador del catálogo de tablas MDM</a></span>
+          </div>
+          <p class="project-desc">Herramienta en Python, desarrollada con ayuda de IA, que convierte un catálogo de datos consolidado en documentación HTML clara y con función de búsqueda.</p>
+          <div class="tags"><span class="tag">#python</span><span class="tag">#calidad-de-datos</span><span class="tag">#automatización</span></div>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="projects/content-quality-tooling.html">Herramientas de calidad del contenido</a></span>
+          </div>
+          <p class="project-desc">Pequeño conjunto de scripts de automatización para detectar enlaces rotos en la documentación exportada y limpiar texto dañado en Confluence.</p>
+          <div class="tags"><span class="tag">#powershell</span><span class="tag">#python</span><span class="tag">#automatización</span></div>
+        </div>
+
+        <h4 class="subgroup-title">Flujos de trabajo y gobernanza</h4>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="key-work-badge">Proyecto clave</span>
+            <span class="project-title"><a href="projects/azure-sharepoint-pipeline.html">Pipeline de sincronización de Azure DevOps a SharePoint</a></span>
+          </div>
+          <p class="project-desc">Flujo de trabajo de documentación controlado con un pipeline CI/CD que sincroniza con SharePoint el contenido aprobado de un repositorio de Azure.</p>
+          <div class="tags"><span class="tag">#cicd</span><span class="tag">#automatización</span><span class="tag">#gobernanza</span></div>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="projects/release-documentation-lifecycle.html">Ciclo de vida de la documentación de versiones</a></span>
+          </div>
+          <p class="project-desc">Flujo de documentación por versiones que gestioné para más de 30 guías de producto. Incluía la tramitación de las solicitudes de documentación, la publicación, el seguimiento de cambios, el control del estado de cada versión y el registro de incidencias de clientes.</p>
+          <div class="tags"><span class="tag">#operaciones-de-documentación</span><span class="tag">#gobernanza</span><span class="tag">#gestión-de-versiones</span></div>
+        </div>
+
+        <h4 class="subgroup-title">Publicación y distribución</h4>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="key-work-badge">Proyecto clave</span>
+            <span class="project-title"><a href="projects/css-pdf-export.html">Sistema de exportación CSS / PDF</a></span>
+          </div>
+          <p class="project-desc">Hoja de estilos CSS3 Paged Media creada desde cero para convertir contenido de Confluence en PDF con calidad editorial. Resuelve numeración del índice, ajuste del ancho de las tablas y problemas de visualización de caracteres.</p>
+          <div class="tags"><span class="tag">#css</span><span class="tag">#exportación-pdf</span><span class="tag">#automatización</span></div>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="projects/offline-html-kit.html">Kit de documentación HTML sin conexión</a></span>
+          </div>
+          <p class="project-desc">Kit a medida para distribuir documentación de producto en entornos sin conexión a redes externas (air-gapped). Combina varias guías en un único paquete autónomo.</p>
+          <div class="tags"><span class="tag">#distribución</span><span class="tag">#sin-conexión</span><span class="tag">#configurable</span></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- PUBLICACIONES -->
+    <section id="publications">
+      <h2>Publicaciones y experiencia editorial</h2>
+
+      <div class="category">
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="https://doi.org/10.1016/j.powtec.2020.10.036" target="_blank" rel="noopener">Creation of realistic virtual aggregate avatars</a></span>
+          </div>
+          <p class="project-desc">Powder Technology (2021)</p>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="https://doi.org/10.1007/s10035-021-01105-6" target="_blank" rel="noopener">The spherical primitive and perlin noise method to recreate realistic aggregate shapes</a></span>
+          </div>
+          <p class="project-desc">Granular Matter (2021)</p>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title"><a href="https://doi.org/10.1016/j.conbuildmat.2021.125254" target="_blank" rel="noopener">Use of a physics toolbox to simulate aggregate packings</a></span>
+          </div>
+          <p class="project-desc">Construction and Building Materials (2021)</p>
+        </div>
+
+        <div class="project-row">
+          <div class="project-title-line">
+            <span class="project-title">Miembro del comité científico y revisora de manuscritos</span>
+          </div>
+          <p class="project-desc"><a href="https://www.ojseumed.com/index.php/educacion_analisis_social" target="_blank" rel="noopener">Revista Internacional de Educación y Análisis Social Crítico Mañé, Ferrer &amp; Swartz</a> · enero de 2023 – actualidad. Reviso manuscritos en español y en inglés: evalúo la calidad de la redacción y del idioma, la estructura, la claridad, el rigor del contenido y la fiabilidad de las fuentes. Proporciono a los autores observaciones y sugerencias de mejora.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p class="mono">Sitio creado a mano con HTML/CSS y alojado en GitHub Pages.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Highlights the nav link matching the section currently in view
+  const sections = document.querySelectorAll('main section[id]');
+  const links = document.querySelectorAll('.nav-link');
+  const setActive = () => {
+    let current = sections[0]?.id;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 120) current = sec.id;
+    });
+    links.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  };
+  document.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+</script>
+
+</body>
+</html>
