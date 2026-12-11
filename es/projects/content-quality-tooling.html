@@ -115,7 +115,7 @@
 
   <h2>Contexto</h2>
   <p>
-    Algunos problemas de calidad de la documentación solo se hacían visibles durante el proceso de publicación: referencias cruzadas internas en PDF que no funcionaban como se esperaba y problemas de Unicode y de codificación introducidos durante las migraciones de contenido.
+    Algunos problemas de calidad de la documentación solo se hacían visibles durante el proceso de publicación: referencias cruzadas internas en los PDF que no funcionaban como se esperaba y errores de codificación de caracteres surgidos durante las migraciones de contenido.
   </p>
   <p>
     Creé dos pequeñas herramientas en PowerShell y Python para detectar y corregir estos problemas, ya que revisar a mano decenas de guías no era viable.
@@ -123,18 +123,18 @@
 
   <h2>Mi rol</h2>
   <p>
-    Identifiqué ambos problemas, investigué sus causas mediante pruebas y desarrollé de forma independiente las dos herramientas, con ayuda de IA para el código.
+    Identifiqué ambos problemas, investigué sus causas mediante pruebas y desarrollé de forma autónoma las dos herramientas, con ayuda de IA.
   </p>
 
   <h2>Validación de referencias cruzadas</h2>
   <p>
-    Algunas referencias cruzadas internas funcionaban correctamente en Confluence pero, tras exportar a PDF, abrían la página de Confluence en lugar de la sección correspondiente del PDF. Es un comportamiento documentado de la exportación de Confluence que afecta a los enlaces internos y a los enlaces de anclaje.
+    Algunas referencias cruzadas internas funcionaban correctamente en Confluence, pero, al exportar a PDF, abrían la página de Confluence en lugar de la sección correspondiente del documento. Es una limitación conocida de la exportación de Confluence que afecta a los enlaces internos y a los enlaces a secciones.
   </p>
   <p>
-    Creé una herramienta en PowerShell que analiza el HTML exportado en busca de enlaces que apuntan por error a Confluence. También la adapté para analizar los PDF exportados, de modo que el mismo problema se pueda comprobar antes y después de la exportación.
+    Creé una herramienta en PowerShell para analizar el HTML exportado y detectar enlaces que apuntaban por error a Confluence. También la adapté para analizar los PDF exportados, de modo que se pudieran comprobar los enlaces tanto antes como después de la exportación.
   </p>
   <p>
-    Tras validar el planteamiento, incorporé la comprobación del HTML al flujo de trabajo habitual para detectar los enlaces afectados antes de generar los PDF.
+    Una vez comprobado que funcionaba, incorporé la comprobación del HTML al flujo de trabajo habitual para detectar los enlaces afectados antes de publicar los PDF.
   </p>
 
   <svg width="100%" viewBox="0 0 680 230" role="img" style="max-width:var(--max-text); display:block; margin-bottom:1.5rem;">
@@ -162,18 +162,18 @@
 <div class="code-block"><pre><code class="language-powershell">$confluenceLinkPattern = 'href="(https://[^"]*\.atlassian\.net/wiki/[^"]+)"'</code></pre></div>
 
   <div class="callout">
-    Encontrar el problema fue solo una parte del trabajo. Probé distintos enfoques para dar con una solución fiable y documenté los resultados en el informe que genera la herramienta.
+    Encontrar el problema fue solo una parte del trabajo. Probé distintos enfoques para dar con una solución fiable. La herramienta genera un informe con los errores detectados, en el que también incluí los pasos para corregirlos.
   </div>
 
-  <h2>Limpieza de Unicode y de codificación</h2>
+  <h2>Corrección de errores de codificación</h2>
   <p>
-    El contenido migrado entre plataformas a veces contenía caracteres dañados por problemas de codificación. Estos errores, que suelen aparecer como mojibake, eran difíciles de identificar y corregir a mano en grandes volúmenes de contenido. Creé una herramienta en Python que usa la API REST de Confluence para encontrar y limpiar estos patrones en un espacio o en todo un árbol de páginas.
+    El contenido migrado entre plataformas a veces contenía caracteres dañados por problemas de codificación. Estos errores, conocidos como *mojibake*, eran difíciles de detectar y corregir manualmente en grandes volúmenes de contenido. Creé una herramienta en Python que utiliza la API REST de Confluence para localizar y corregir estos errores en un espacio o en una jerarquía de páginas.
   </p>
   <p>
-    Como la herramienta escribe los cambios en páginas reales de Confluence, la seguridad fue una prioridad. Un modo de simulación (dry-run) muestra una vista previa de cada cambio antes de aplicarlo, y un paso de protección evita que los reemplazos de texto afecten a los bloques de código, los paneles y otras macros estructuradas.
+    Como la herramienta escribe los cambios en páginas publicadas de Confluence, la seguridad fue una prioridad. Un modo de simulación (dry-run) muestra una vista previa de cada cambio antes de aplicarlo, y un paso de protección evita que los reemplazos de texto afecten a los bloques de código, los paneles y otras macros estructuradas.
   </p>
 
-  <div class="code-label">Comprobaciones de seguridad del script de limpieza</div>
+  <div class="code-label">Configuración de seguridad del script de limpieza</div>
 <div class="code-block"><pre><code class="language-python">DRY_RUN = True  # ALWAYS start with True — review the printed preview
                  # of every change before ever setting this to False.
 
@@ -187,7 +187,7 @@ PROTECTED_TAGS = [
 
   <h2>Resultado</h2>
   <p>
-    Las dos herramientas convirtieron comprobaciones de calidad manuales en comprobaciones repetibles, que se pueden ejecutar sobre un conjunto completo de documentación en cuestión de minutos: una detecta referencias cruzadas rotas antes de exportar a PDF y la otra limpia problemas de codificación sin alterar el contenido protegido.
+    Las dos herramientas automatizaron las comprobaciones de calidad y permitieron ejecutarlas en cuestión de minutos sobre conjuntos completos de documentación
   </p>
 
 </div>
