@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software científico: demo guiada y documentación — Sonia Michot Roberto</title>
+<link rel="alternate" hreflang="en" href="https://soniamichot.github.io/soniamichot-content-portfolio/projects/scientific-software-demo-manual.html">
+<link rel="alternate" hreflang="es" href="https://soniamichot.github.io/soniamichot-content-portfolio/es/projects/scientific-software-demo-manual.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --sidebar-bg: #EEEAE3;
+    --ink: #191A18;
+    --ink-soft: #62615C;
+    --line: #DCD6CB;
+    --accent: #A34F36;
+    --accent-soft: #ECDACD;
+    --max-text: 680px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem 1.5rem;
+  }
+  .back-link {
+    display: inline-block;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+  }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; color: var(--ink); line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem 0; }
+  h2 { font-size: 1.3rem; margin: 2.75rem 0 0.9rem 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.25rem; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  p { color: var(--ink-soft); max-width: var(--max-text); margin: 0 0 1.1rem 0; }
+  strong { color: var(--ink); }
+
+  figure { margin: 1.5rem 0 2rem 0; }
+  figure img {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  figcaption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    margin-top: 0.6rem;
+  }
+
+  .note {
+    background: var(--sidebar-bg);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 1.5rem 0;
+  }
+
+  ul { color: var(--ink-soft); max-width: var(--max-text); padding-left: 1.2rem; }
+  li { margin-bottom: 0.4rem; }
+
+  video { width: 100%; display: block; border: 1px solid var(--line); border-radius: 4px; background: #000; }
+  .btn {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.45rem 0.9rem;
+    text-decoration: none;
+    margin: 0.25rem 0 1.25rem 0;
+  }
+  .btn:hover { background: var(--accent-soft); }
+  details { max-width: var(--max-text); margin: 0 0 1.5rem 0; color: var(--ink-soft); }
+  summary { cursor: pointer; font-size: 0.92rem; color: var(--ink); margin-bottom: 0.6rem; }
+  details ul { padding-left: 1.2rem; }
+  .lang-video { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.9rem 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .lang-video button {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+  }
+  .lang-video button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .lang-video button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* ---------- Top bar + language switch ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .topbar .back-link { margin-bottom: 0; }
+  .lang-switch { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); margin: 0; }
+  .lang-switch a { text-decoration: none; }
+  .lang-switch a:hover { text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← Volver al portfolio</a>
+    <p class="lang-switch" aria-label="Idioma"><a href="../../projects/scientific-software-demo-manual.html" lang="en" hreflang="en">EN</a> | <span aria-current="true">ES</span></p>
+  </div>
+
+  <h1>Software científico: demo guiada y documentación</h1>
+  <div class="tags">
+    <span class="tag">#manual-de-usuario</span>
+    <span class="tag">#vídeo-demo</span>
+    <span class="tag">#comunicación-científica</span>
+    <span class="tag">#contenido-bilingüe</span>
+  </div>
+
+  <h2>Contexto</h2>
+  <p>
+    Durante mi investigación en la Universidad de Nottingham, participé en un proyecto financiado por la industria para desarrollar una herramienta basada en Unity3D. La herramienta genera áridos virtuales y simula cómo se empaquetan para predecir el contenido de huecos de aire antes de los ensayos de laboratorio.
+  </p>
+  <p>
+    Esta página presenta tres recursos para las personas que participaban en el proyecto: un manual de usuario final, una demo guiada en vídeo y una explicación paso a paso del código. Explican cómo usar el software, ejecutar una simulación y entender partes del código.
+  </p>
+
+  <h2>Mi función</h2>
+  <ul>
+    <li><strong>Funcionalidades y usabilidad:</strong> Participé en reuniones para debatir las funcionalidades del software. También probé la interfaz de usuario y propuse mejoras.</li>
+    <li><strong>Pruebas y resolución de problemas:</strong> Modifiqué scripts y otros componentes del software para probar cambios, identificar problemas e informar de errores.</li>
+    <li><strong>Investigación y simulación:</strong> Investigué distintos métodos de simulación y desarrollé un modelo en Unity3D para generar áridos virtuales con formas realistas. También ajusté el motor de física para simular la compactación de los áridos.</li>
+    <li><strong>Trabajo experimental y validación:</strong> Comparé los resultados de la simulación con datos experimentales para comprobar la precisión del modelo.</li>
+    <li><strong>Documentación y comunicación:</strong> Redacté el manual de usuario final y la explicación del código, creé la demo guiada en vídeo y preparé informes de progreso para el patrocinador industrial.</li>
+  </ul>
+
+  <h2>Demo guiada en vídeo</h2>
+  <p>
+    Una breve demo guiada con textos en pantalla. Guía a los usuarios por el flujo de trabajo principal del software.
+  </p>
+  <div class="lang-video" role="group" aria-label="Elige el idioma del vídeo">
+    <span>Idioma:</span>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="es" aria-pressed="true">Español</button>
+  </div>
+  <video id="demo-video" controls preload="metadata" playsinline poster="../../assets/videos/demo-poster.jpg">
+    <source src="../../assets/videos/demo-es.mp4" type="video/mp4">
+    Tu navegador no admite vídeo integrado. Debajo tienes la transcripción de los textos en pantalla.
+  </video>
+  <noscript>
+    <p>Ver el vídeo: <a href="../../assets/videos/demo-en.mp4">English</a> · <a href="../../assets/videos/demo-es.mp4">Español</a></p>
+  </noscript>
+  <p class="note">
+    La demo original se creó en inglés. Después adapté el texto en pantalla al español, buscando una redacción natural y no una traducción literal.
+  </p>
+  <p class="note">
+    Esta es una versión corta de la demo original, que cubría todas las funciones del software. Se ha omitido parte del contenido para que el vídeo sea conciso y por motivos de derechos de autor. Los valores que aparecen proceden de una simulación de ejemplo y no son resultados experimentales validados.
+  </p>
+
+  <details>
+    <summary>Textos en pantalla en español (transcripción)</summary>
+    <!-- REVISAR: sustituir por el texto exacto del vídeo en español -->
+    <ul>
+      <li><strong>Paso 1.</strong> Elige un árido de la biblioteca.</li>
+      <li><strong>Generar muestra.</strong> Genera una muestra del árido seleccionado.</li>
+      <li><strong>Por qué importa.</strong> La granulometría y la forma de las partículas influyen en el comportamiento del árido.</li>
+      <li><strong>Propiedades de las piedras.</strong> Cada árido tiene su propio tamaño y forma, basados en datos reales.</li>
+      <li><strong>Rango de tamaños.</strong> Desde partículas finas hasta piedras gruesas.</li>
+      <li><strong>Rango de formas.</strong> Desde piedras angulosas hasta otras más redondeadas.</li>
+      <li><strong>Paso 2.</strong> Diseña tu mezcla.</li>
+      <li><strong>Masa (%).</strong> Define el porcentaje en masa de cada árido.</li>
+      <li><strong>Betún (%).</strong> Define el porcentaje de betún de tu mezcla.</li>
+      <li><strong>Paso 3.</strong> Crea la mezcla virtual.</li>
+      <li><strong>Progreso de la generación.</strong> Cada árido muestra su grado de avance (%).</li>
+      <li><strong>Paso 4.</strong> Compacta tu muestra de áridos.</li>
+      <li><strong>Contenido de huecos de aire (%).</strong> Se predice a partir de las propiedades volumétricas de la mezcla.</li>
+      <li><strong>Compactación.</strong> La fuerza aumenta progresivamente hasta una presión máxima.</li>
+      <li><strong>Contenido de huecos de aire previsto (%).</strong> 14,8 %</li>
+      <li><strong>Vista 3D.</strong> Gira la muestra para inspeccionarla.</li>
+      <li><strong>Mensaje final.</strong> Predice los huecos de aire de forma virtual, antes de los ensayos de laboratorio.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Textos en pantalla en inglés (transcripción)</summary>
+    <ul>
+      <li><strong>Step 1.</strong> Choose an aggregate from the library.</li>
+      <li><strong>Generate sample.</strong> Generate a sample of the selected aggregate.</li>
+      <li><strong>Why it matters.</strong> Gradation and particle shape influence aggregate behaviour.</li>
+      <li><strong>Stone properties.</strong> Each aggregate has its own size and shape, based on real data.</li>
+      <li><strong>Range of sizes.</strong> From fine particles to coarse stones.</li>
+      <li><strong>Range of shapes.</strong> From angular to more rounded stones.</li>
+      <li><strong>Step 2.</strong> Build your mix.</li>
+      <li><strong>Mass (%).</strong> Set the mass percentage of each aggregate.</li>
+      <li><strong>Bitumen (%).</strong> Set the bitumen percentage for your mix.</li>
+      <li><strong>Step 3.</strong> Create the virtual mixture.</li>
+      <li><strong>Generation progress.</strong> Each aggregate shows its completion (%).</li>
+      <li><strong>Step 4.</strong> Compact your aggregate sample.</li>
+      <li><strong>Air void content (%).</strong> Predicted from the mixture's volumetric properties.</li>
+      <li><strong>Compaction.</strong> Force increases progressively up to a maximum pressure.</li>
+      <li><strong>Predicted air void content (%).</strong> 14.8%</li>
+      <li><strong>3D view.</strong> Rotate the sample to inspect it.</li>
+      <li><strong>Closing message.</strong> Predict air voids virtually, before lab testing.</li>
+    </ul>
+  </details>
+
+  <h2>Manual de usuario final</h2>
+  <p>
+    El manual explica a los usuarios cómo configurar el motor de física, crear piedras virtuales y ejecutar simulaciones. Combina instrucciones paso a paso, capturas de pantalla anotadas y explicaciones técnicas para ayudar al personal técnico y a los investigadores a usar el software.
+  </p>
+  <a class="btn" href="../../assets/docs/manual-excerpt.pdf" target="_blank" rel="noopener">Abrir el extracto del manual (PDF, en inglés)</a>
+  <p class="note">
+    El PDF contiene secciones seleccionadas del manual original. Los nombres específicos del patrocinador y las rutas de archivos locales aparecen difuminados en las capturas de pantalla.
+  </p>
+
+  <h2>Explicación del código</h2>
+  <p>
+    Una guía breve de partes seleccionadas de los scripts originales en los que trabajé durante mi investigación. Está escrita para las partes interesadas del proyecto, entre ellas el patrocinador industrial y los supervisores de investigación, y usa ejemplos de código, explicaciones y capturas de Unity para mostrar cómo se generan y se miden piedras virtuales con formas realistas, similares a los áridos triturados que se emplean en construcción.
+  </p>
+  <a class="btn" href="../../assets/docs/code-walkthrough.pdf" target="_blank" rel="noopener">Abrir la explicación del código (PDF, en inglés)</a>
+  <p class="note">
+    Los scripts originales están disponibles en GitHub: <a href="https://github.com/soniamichot/virtual-aggregate-scripts" target="_blank" rel="noopener">virtual-aggregate-scripts</a>.
+  </p>
+
+</div>
+
+<script>
+  const video = document.getElementById('demo-video');
+  const videos = { en: '../../assets/videos/demo-en.mp4', es: '../../assets/videos/demo-es.mp4' };
+  document.querySelectorAll('.lang-video button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lang-video button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+      video.pause();
+      video.querySelector('source').src = videos[btn.dataset.lang];
+      video.load();
+    });
+  });
+</script>
+</body>
+</html>
