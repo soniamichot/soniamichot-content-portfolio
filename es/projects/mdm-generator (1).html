@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador del catálogo de tablas MDM — Sonia Michot Roberto</title>
+<link rel="alternate" hreflang="en" href="https://soniamichot.github.io/soniamichot-content-portfolio/projects/mdm-generator.html">
+<link rel="alternate" hreflang="es" href="https://soniamichot.github.io/soniamichot-content-portfolio/es/projects/mdm-generator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --sidebar-bg: #EEEAE3;
+    --ink: #191A18;
+    --ink-soft: #62615C;
+    --line: #DCD6CB;
+    --accent: #A34F36;
+    --accent-soft: #ECDACD;
+    --max-text: 680px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem 1.5rem;
+  }
+  .back-link {
+    display: inline-block;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+  }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; color: var(--ink); line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem 0; max-width: 780px; }
+  h2 { font-size: 1.3rem; margin: 2.75rem 0 0.9rem 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.25rem; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  p { color: var(--ink-soft); max-width: var(--max-text); margin: 0 0 1.1rem 0; }
+  strong { color: var(--ink); }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; }
+
+  .code-block {
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0 0 2rem 0;
+  }
+  .code-block pre { margin: 0; }
+  .code-block code {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 0.8rem !important;
+    line-height: 1.6 !important;
+    padding: 1.1rem 1.3rem !important;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .code-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .callout {
+    background: var(--sidebar-bg);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 1.5rem 0;
+    max-width: var(--max-text);
+  }
+
+  .live-demo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 4px;
+    margin: 1rem 0 2rem 0;
+  }
+  .live-demo-link:hover { opacity: 0.9; }
+
+  figure { margin: 0 0 1.5rem 0; }
+  figure img {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  figcaption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    margin-top: 0.5rem;
+  }
+
+  ul { color: var(--ink-soft); max-width: var(--max-text); padding-left: 1.2rem; }
+  li { margin-bottom: 0.5rem; }
+
+  /* ---------- Top bar + language switch ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .topbar .back-link { margin-bottom: 0; }
+  .lang-switch { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); margin: 0; white-space: nowrap; }
+  .lang-switch a { text-decoration: none; }
+  .lang-switch a:hover { text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← Volver al portfolio</a>
+    <p class="lang-switch" aria-label="Idioma"><a href="../../projects/mdm-generator.html" lang="en" hreflang="en">EN</a> | <span aria-current="true">ES</span></p>
+  </div>
+
+  <h1>Generador del catálogo de tablas MDM</h1>
+  <div class="tags">
+    <span class="tag">#python</span>
+    <span class="tag">#calidad-de-datos</span>
+    <span class="tag">#automatización</span>
+  </div>
+
+  <h2>Contexto</h2>
+  <p>
+    Los datos de referencia de la plataforma estaban documentados en dos archivos de Excel distintos que, con el tiempo, se habían quedado incompletos y solapados. Descubrí esta carencia al revisar un ticket sin asignar: era documentación que normalmente mantienen los desarrolladores y no los redactores técnicos. Para comprobar si existía una tabla, qué campos requería o cuáles eran opcionales, había que cruzar a mano los dos archivos.
+  </p>
+  <p>
+    Consolidé ambos en un único catálogo de 149 tablas y creé un script de Python que genera, a partir de ese Excel, una referencia HTML independiente y con búsqueda. El resultado es una referencia que se puede usar en el día a día, sin necesidad de ejecutar el script.
+  </p>
+
+  <h2>Mi rol</h2>
+  <p>
+    Desarrollé la lógica de limpieza de datos para resolver las inconsistencias de los archivos originales: asociar nombres de hoja que no coincidían, gestionar valores incompletos y excluir el contenido de uso interno. Usé ayuda de IA para implementar y perfeccionar el código en Python.
+  </p>
+
+  <div class="callout">
+    El catálogo real contiene las tablas de referencia reales de la plataforma y no se puede compartir aquí. En su lugar, el ejemplo siguiente usa un catálogo ficticio de comercio electrónico con 12 tablas, procesado con el mismo script, que muestra la misma lógica y el mismo formato de salida.
+  </div>
+
+  <h2>Asociar nombres de hoja que no coinciden</h2>
+  <p>
+    Las pestañas del Excel de origen no siempre coinciden con los nombres de tabla del catálogo, ya sea por el límite de longitud de las pestañas de Excel o por una nomenclatura incoherente a lo largo del tiempo. Una hoja específica, _Lists, contiene la correspondencia, de modo que el script no tiene que adivinar.
+  </p>
+  <p>
+    El script lee primero la correspondencia y la usa siempre que un nombre de hoja tiene un nombre de catálogo asociado. Para las hojas sin correspondencia, usa el nombre de la hoja tal cual.
+  </p>
+
+  <div class="code-label">excel_to_html.py</div>
+  <div class="code-block"><pre><code class="language-python">sheet_to_table = {}
+try:
+    lists_df = pd.read_excel(excel_path, sheet_name='_Lists')
+    for _, row in lists_df.iterrows():
+        sheet_name = row.get('Sheet Name (exact tab)', '')
+        table_name = row.get('Friendly Name (Catalog)', '')
+        if pd.notna(sheet_name) and pd.notna(table_name) and str(sheet_name).strip() and str(table_name).strip():
+            sheet_to_table[str(sheet_name)] = str(table_name)
+            print(f"  Mapped: '{sheet_name}' -> '{table_name}'")
+except Exception as e:
+    print(f"Warning: Could not read _Lists sheet: {e}")
+
+# For sheets not in _Lists, use the sheet name as-is
+for sheet_name in excel_file.sheet_names:
+    if sheet_name not in ['Catalog', '_Lists', 'Maintenance Guide'] and sheet_name not in sheet_to_table:
+        sheet_to_table[sheet_name] = sheet_name</code></pre></div>
+
+  <h2>Excluir el contenido de uso interno</h2>
+  <p>
+    Algunas tablas de referencia son solo para uso interno y no deben aparecer en el catálogo publicado. En lugar de mantener una lista de exclusión aparte, el script consulta la columna Audience de la hoja Catalog y omite cualquier tabla marcada como static-internal.
+  </p>
+
+  <div class="code-label">excel_to_html.py</div>
+  <div class="code-block"><pre><code class="language-python">for sheet_name in excel_file.sheet_names:
+    if sheet_name in skip_sheets:
+        continue
+
+    actual_table_name = sheet_to_table.get(sheet_name, sheet_name)
+    if actual_table_name in table_metadata:
+        audience = table_metadata[actual_table_name].get('audience', '')
+        if 'static-internal' in str(audience).lower():
+            print(f"Skipping internal sheet: {sheet_name}")
+            continue</code></pre></div>
+
+  <p>En la ejecución de prueba, el Excel de origen contiene 13 tablas. Una de ellas («Internal Pricing Config») está marcada como <code>static-internal</code> y se excluye automáticamente, de modo que quedan 12 en el catálogo publicado:</p>
+
+  <figure>
+    <img src="../../assets/images/mdm-terminal-skip.png" alt="Salida de terminal en la que el script asocia nombres de hoja, encuentra 13 tablas y omite la hoja de uso interno">
+    <figcaption>Salida del script: correspondencia de hojas, recuento de tablas y hoja interna omitida</figcaption>
+  </figure>
+
+  <h2>Resultado</h2>
+  <p>
+    El catálogo generado es un archivo HTML independiente, con búsqueda por nombre de tabla, nombre de tabla MDM o descripción. Cada tabla tiene su propia tarjeta, con un enlace a las definiciones completas de sus campos. No hace falta servidor ni base de datos: cualquiera puede abrirlo directamente en un navegador.
+  </p>
+
+  <a class="live-demo-link" href="../../assets/demos/mdm-catalog-demo.html" target="_blank" rel="noopener">Ver demo en vivo (en inglés) →</a>
+
+  <figure>
+    <img src="../../assets/images/mdm-landing.png" alt="Página de inicio del catálogo MDM generado, con una cuadrícula de tarjetas de tablas con búsqueda e indicadores de impacto en pods">
+    <figcaption>Catálogo generado: cuadrícula de tablas con búsqueda (datos de ejemplo)</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../../assets/images/mdm-payment-method.png" alt="Vista de detalle de la tabla Payment Method, con el nombre de la tabla MDM, el acceso de lectura/escritura y una tabla completa de definiciones de campos">
+    <figcaption>Vista de detalle de una tabla: definiciones de campos con tipos, ejemplos e indicadores de obligatoriedad</figcaption>
+  </figure>
+
+</div>
+</body>
+</html>
