@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitectura de la información y auditoría de calidad — Sonia Michot Roberto</title>
+<link rel="alternate" hreflang="en" href="https://soniamichot.github.io/soniamichot-content-portfolio/projects/customer-portal-ia-audit.html">
+<link rel="alternate" hreflang="es" href="https://soniamichot.github.io/soniamichot-content-portfolio/es/projects/customer-portal-ia-audit.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --sidebar-bg: #EEEAE3;
+    --ink: #191A18;
+    --ink-soft: #62615C;
+    --line: #DCD6CB;
+    --accent: #A34F36;
+    --accent-soft: #ECDACD;
+    --max-text: 680px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 6rem 1.5rem; }
+  .back-link {
+    display: inline-block;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+  }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; color: var(--ink); line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem 0; max-width: 780px; }
+  h2 { font-size: 1.3rem; margin: 2.75rem 0 0.9rem 0; }
+  h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--ink-soft); margin: 1.75rem 0 0.7rem 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.25rem; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  p { color: var(--ink-soft); max-width: var(--max-text); margin: 0 0 1.1rem 0; }
+  strong { color: var(--ink); }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 0 1.75rem 0;
+    font-size: 0.88rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+  th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink);
+    background: var(--sidebar-bg);
+  }
+
+  .callout {
+    background: var(--sidebar-bg);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 1.5rem 0;
+    max-width: var(--max-text);
+  }
+
+  ul { color: var(--ink-soft); max-width: var(--max-text); padding-left: 1.2rem; }
+  li { margin-bottom: 0.5rem; }
+
+  /* ---------- Top bar + language switch ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .topbar .back-link { margin-bottom: 0; }
+  .lang-switch { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); margin: 0; white-space: nowrap; }
+  .lang-switch a { text-decoration: none; }
+  .lang-switch a:hover { text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← Volver al portfolio</a>
+    <p class="lang-switch" aria-label="Idioma"><a href="../../projects/customer-portal-ia-audit.html" lang="en" hreflang="en">EN</a> | <span aria-current="true">ES</span></p>
+  </div>
+
+  <h1>Arquitectura de la información y auditoría de calidad</h1>
+  <div class="tags">
+    <span class="tag">#estrategia-de-contenidos</span>
+    <span class="tag">#arquitectura-de-la-información</span>
+    <span class="tag">#auditoría-de-contenidos</span>
+  </div>
+
+  <h2>Estructura de contenidos en la documentación</h2>
+  <p>
+    He organizado documentación técnica en distintas plataformas para que la información resulte más fácil de encontrar, entender y usar.
+  </p>
+
+  <ul>
+    <li>Definí el orden y la jerarquía de los capítulos en guías técnicas.</li>
+    <li>Organicé guías y bases de conocimiento en Confluence, SharePoint y Zoomin.</li>
+    <li>Ayudé a organizar la documentación interna para desarrolladores en Confluence, por temas y por equipos.</li>
+    <li>Combiné varios enfoques técnicos sobre un mismo tema en una estructura clara para las guías oficiales.</li>
+  </ul>
+
+  <h2>Caso práctico: portal de documentación para clientes</h2>
+  <p>
+    El portal reunía contenido de varias generaciones de productos. Los clientes que buscaban el nombre de un producto antiguo a menudo no encontraban su equivalente actual, y los productos activos y los retirados aparecían mezclados en las mismas categorías.
+  </p>
+  <p>
+    Revisé la arquitectura de la información del portal, identifiqué problemas de búsqueda, navegación y organización del contenido, y evalué distintas formas de organizar los productos actuales y los heredados (por función de negocio, por producto y versión, o una combinación de ambas). Recomendé el enfoque híbrido porque organiza el portal por función y mantiene las relaciones entre producto, versión y productos heredados.
+  </p>
+  <p>
+    También audité el portal publicado e identifiqué problemas de calidad del contenido, contenido duplicado y obsoleto, y de navegación. Por ejemplo, se había publicado en el portal para clientes un artículo interno sin revisar, aunque existía una versión validada en otro lugar. Además, había dos versiones de la misma base de conocimiento en línea, sin ninguna indicación de cuál era la vigente.
+  </p>
+  <p>
+    Para cada problema documenté qué ocurría, su causa probable, una propuesta de solución y quién debía encargarse. Compartí los resultados de la auditoría con los equipos pertinentes para ayudarles a priorizar las mejoras.
+  </p>
+
+  <h2>Resultado</h2>
+  <p>
+    El trabajo proporcionó a los equipos pertinentes una comprensión más clara de los problemas del portal y recomendaciones prácticas para mejorar su estructura, su contenido y su navegación.
+  </p>
+
+</div>
+</body>
+</html>
