@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentación de API — Sonia Michot Roberto</title>
+<link rel="alternate" hreflang="en" href="https://soniamichot.github.io/soniamichot-content-portfolio/projects/api-documentation.html">
+<link rel="alternate" hreflang="es" href="https://soniamichot.github.io/soniamichot-content-portfolio/es/projects/api-documentation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --sidebar-bg: #EEEAE3;
+    --ink: #191A18;
+    --ink-soft: #62615C;
+    --line: #DCD6CB;
+    --accent: #A34F36;
+    --accent-soft: #ECDACD;
+    --max-text: 680px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem 1.5rem;
+  }
+  .back-link {
+    display: inline-block;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+  }
+  .back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; color: var(--ink); line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem 0; }
+  h2 { font-size: 1.3rem; margin: 2.75rem 0 0.9rem 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.25rem; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  p { color: var(--ink-soft); max-width: var(--max-text); margin: 0 0 1.1rem 0; }
+  strong { color: var(--ink); }
+
+  figure { margin: 1.5rem 0 2rem 0; }
+  figure img {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  figcaption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    margin-top: 0.6rem;
+  }
+
+  .note {
+    background: var(--sidebar-bg);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 1.5rem 0;
+  }
+
+  ul { color: var(--ink-soft); max-width: var(--max-text); padding-left: 1.2rem; }
+  li { margin-bottom: 0.4rem; }
+
+  .btn {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.45rem 0.9rem;
+    text-decoration: none;
+    margin: 0.25rem 0 1.25rem 0;
+  }
+  .btn:hover { background: var(--accent-soft); }
+
+  /* ---------- Top bar + language switch ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .topbar .back-link { margin-bottom: 0; }
+  .lang-switch { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); margin: 0; white-space: nowrap; }
+  .lang-switch a { text-decoration: none; }
+  .lang-switch a:hover { text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← Volver al portfolio</a>
+    <p class="lang-switch" aria-label="Idioma"><a href="../../projects/api-documentation.html" lang="en" hreflang="en">EN</a> | <span aria-current="true">ES</span></p>
+  </div>
+
+  <h1>Documentación de API</h1>
+  <div class="tags">
+    <span class="tag">#api</span>
+    <span class="tag">#oidc</span>
+    <span class="tag">#rest</span>
+    <span class="tag">#auth</span>
+    <span class="tag">#sso</span>
+  </div>
+
+  <h2>Contexto</h2>
+  <p>
+    Redacté los capítulos dedicados a la API de una guía de administración para una plataforma de gestión del rendimiento de redes de telecomunicaciones. En ellos se explica la autenticación (OIDC/JWT con Keycloak) y el uso de las API REST de la plataforma. Están dirigidos a ingenieros de soporte y administradores que necesitan configurar y utilizar estas API.
+  </p>
+
+  <h2>Mi rol</h2>
+  <p>
+    Investigué cómo funciona Keycloak como proveedor OIDC y cómo emite los tokens JWT. Después planifiqué la estructura de los capítulos y redacté el contenido de forma autónoma.
+  </p>
+
+  <h2>Páginas de muestra</h2>
+  <p>
+    A continuación se presentan algunos extractos de los capítulos de la guía dedicados a la API. Los nombres de productos y empresas aparecen difuminados.
+  </p>
+  <a class="btn" href="../../assets/docs/api-documentation-excerpt.pdf" target="_blank" rel="noopener">Ver extractos de la documentación de la API (PDF, en inglés)</a>
+
+  <div class="note">
+    La referencia de la API sigue una estructura similar a la de OpenAPI/Swagger. La siguiente maqueta usa nombres ficticios de empresa y de endpoints para proteger la información interna del producto.
+    <figure>
+      <img src="../../assets/images/api-mockup-screenshot.png" alt="Maqueta genérica de una página de referencia de API al estilo Swagger, con endpoints agrupados y métodos HTTP de distintos colores">
+      <figcaption>Recreación: vista genérica de una referencia de API (nombres ficticios de empresas y endpoints)</figcaption>
+    </figure>
+  </div>
+
+  <h2>Resultado</h2>
+  <p>
+    Los administradores y los ingenieros de soporte tenían en una misma guía el proceso de autenticación y la referencia de la API, incluidos los endpoints, los formatos de solicitud y respuesta y los códigos de error. Así podían consultar esta información más fácilmente, sin tener que buscarla en documentación dispersa del equipo de ingeniería.
+  </p>
+
+  <h2>Otras contribuciones</h2>
+  <p>
+    También investigué Keycloak y documenté la gestión de usuarios y organizaciones en otro capítulo de la guía de administración. Este capítulo incluía la configuración de SSO y la gestión de grupos, roles y realms.
+  </p>
+
+</div>
+</body>
+</html>
