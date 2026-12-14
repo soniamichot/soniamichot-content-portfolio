@@ -66,12 +66,23 @@
   .steps p { margin-bottom: 0.9rem; }
   @media (max-width: 900px) { .arrows { display: none; } .cards { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.5rem; } }
   .credit { font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 2.5rem; }
+
+    /* ---------- Top bar + language switch ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .topbar .back-link { margin-bottom: 0; }
+  .lang-switch { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); margin: 0; white-space: nowrap; }
+  .lang-switch a { color: var(--ink-soft); text-decoration: none; }
+  .lang-switch a:hover { color: var(--accent); text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
 </style>
 </head>
 <body>
 <div class="page">
 
+  <div class="topbar">
   <a class="back-link" href="../index.html">← Back to portfolio</a>
+  <p class="lang-switch" aria-label="Language"><span aria-current="true">EN</span> | <a href="../es/projects/research-to-visual-explanation-versionB.html" lang="es" hreflang="es">ES</a></p>
+</div>
 
   <h1>From Research to Visual Explanation</h1>
   <div class="tags">

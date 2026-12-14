@@ -133,6 +133,14 @@
   @media (max-width: 780px) {
     .compare { grid-template-columns: 1fr; }
   }
+
+    /* ---------- Top bar + language switch ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .topbar .back-link { margin-bottom: 0; }
+  .lang-switch { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); margin: 0; white-space: nowrap; }
+  .lang-switch a { color: var(--ink-soft); text-decoration: none; }
+  .lang-switch a:hover { color: var(--accent); text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
 </style>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
@@ -143,7 +151,10 @@
 <body>
 <div class="page">
 
+  <div class="topbar">
   <a class="back-link" href="../index.html">← Back to portfolio</a>
+  <p class="lang-switch" aria-label="Language"><span aria-current="true">EN</span> | <a href="../es/projects/css-pdf-export.html" lang="es" hreflang="es">ES</a></p>
+</div>
 
   <h1>CSS / PDF Export System</h1>
   <div class="tags">
@@ -168,7 +179,7 @@
   <h2>Diagnosing a real rendering bug</h2>
   <p>
     Wide tables, especially those with 6+ columns, get clipped on the right edge during PDF export, even with <code>width: 100%</code> applied. I found that Confluence adds an inline pixel width to the <code>&lt;table&gt;</code> element during export. Some PDF renderers give this value priority over the stylesheet, so the fix requires more than a standard CSS override.
-  <p>
+  </p>
 
 <div class="code-block"><pre><code class="language-css">/* Wide-table fix: Confluence injects an inline pixel width during PDF export,
    which some renderers prioritize over CSS. Constrain the table explicitly

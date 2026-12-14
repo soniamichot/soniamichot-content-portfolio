@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --paper: #F7F5F0;
@@ -88,12 +89,23 @@
 
     .btn { display: inline-block; font-size: 0.9rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 0.45rem 0.9rem; text-decoration: none; margin: 0.25rem 0 1.25rem 0; }
   .btn:hover { background: var(--accent-soft); }
+
+    /* ---------- Top bar + language switch ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .topbar .back-link { margin-bottom: 0; }
+  .lang-switch { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); margin: 0; white-space: nowrap; }
+  .lang-switch a { color: var(--ink-soft); text-decoration: none; }
+  .lang-switch a:hover { color: var(--accent); text-decoration: underline; }
+  .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
 </style>
 </head>
 <body>
 <div class="page">
 
+  <div class="topbar">
   <a class="back-link" href="../index.html">← Back to portfolio</a>
+  <p class="lang-switch" aria-label="Language"><span aria-current="true">EN</span> | <a href="../es/projects/api-documentation.html" lang="es" hreflang="es">ES</a></p>
+</div>
 
   <h1>API Documentation</h1>
   <div class="tags">
