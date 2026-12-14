@@ -167,7 +167,7 @@
 
   <h2>Contexto</h2>
   <p>
-    Confluence Cloud no ofrece una forma fiable de exportar las guías a PDF con una maquetación completa y una paginación adecuada. Su exportación por defecto apenas permite controlar los saltos de página, los encabezados y pies de página, la numeración automática y el ancho de las tablas.
+    Confluence Cloud no ofrece una forma fiable de exportar las guías a PDF con una maquetación y una paginación adecuada. Su exportación por defecto apenas permite controlar los saltos de página, los encabezados y pies de página, la numeración automática y el ancho de las tablas.
   </p>
   <p>
     Creé desde cero una hoja de estilos CSS3 Paged Media de 591 líneas que Confluence aplica durante la exportación a PDF. Permite generar un índice paginado para cada guía, mantener una jerarquía coherente de títulos, numerar las páginas y representar correctamente las tablas, sin modificar la forma en que se redacta el contenido en Confluence.
@@ -175,12 +175,12 @@
 
   <h2>Mi rol</h2>
   <p>
-    Diseñé y escribí la hoja de estilos de forma independiente, con ayuda de IA para implementar y perfeccionar el CSS. Diagnostiqué los problemas de renderizado mediante pruebas, investigación y ensayo y error, incluidos algunos que solo aparecían en determinados motores de renderizado de PDF.
+    Diseñé y escribí la hoja de estilos de forma autónoma, con ayuda de IA para implementar y perfeccionar el CSS. Diagnostiqué los problemas de renderizado mediante pruebas, investigación y ensayo y error, incluidos algunos que solo aparecían en determinados motores de renderizado de PDF.
   </p>
 
   <h2>Diagnóstico de un error real de renderizado</h2>
   <p>
-    Las tablas anchas, sobre todo las de 6 o más columnas, se recortan por el borde derecho durante la exportación a PDF, incluso cuando se aplica width: 100%. Descubrí que Confluence añade al elemento <table> un ancho expresado en píxeles como estilo en línea durante la exportación. Algunos motores de renderizado de PDF dan prioridad a ese valor sobre la hoja de estilos, por lo que la solución requiere algo más que una regla CSS convencional.
+    Las tablas anchas, sobre todo las de seis o más columnas, se recortaban por el borde derecho al exportar las guías a PDF, incluso cuando se había definido que ocuparan todo el ancho disponible. Descubrí que Confluence imponía un ancho que algunos motores de PDF respetaban por encima de mis ajustes de CSS. Para solucionarlo, desarrollé reglas específicas que permitían ajustar las tablas al ancho de página y evitar que se cortara su contenido.
   </p>
 
 <div class="code-block"><pre><code class="language-css">/* Wide-table fix: Confluence injects an inline pixel width during PDF export,
@@ -230,7 +230,7 @@ table td, table th {
 
   <h2>Índice paginado</h2>
   <p>
-    La hoja de estilos también genera capítulos numerados y un índice paginado mediante contadores CSS. Los números de capítulo se actualizan automáticamente cuando se añade o se reordena contenido, en lugar de escribirse a mano.
+    La hoja de estilos también genera capítulos numerados y un índice con los números de página correspondientes. La numeración de los capítulos se actualiza automáticamente cuando se añade o se reorganiza contenido, sin tener que modificarla manualmente.
   </p>
 
 <div class="code-block"><pre><code class="language-css">/* ==================== HEADING NUMBERING ==================== */
