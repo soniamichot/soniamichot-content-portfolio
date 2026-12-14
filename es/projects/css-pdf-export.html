@@ -167,20 +167,20 @@
 
   <h2>Contexto</h2>
   <p>
-    Confluence Cloud no ofrece una forma fiable de exportar las guías a PDF con una maquetación y una paginación adecuada. Su exportación por defecto apenas permite controlar los saltos de página, los encabezados y pies de página, la numeración automática y el ancho de las tablas.
+    La exportación a PDF de Confluence Cloud apenas permite controlar los saltos de página, los encabezados y pies de página, la numeración o el ancho de las tablas.
   </p>
   <p>
-    Creé desde cero una hoja de estilos CSS3 Paged Media de 591 líneas que Confluence aplica durante la exportación a PDF. Permite generar un índice paginado para cada guía, mantener una jerarquía coherente de títulos, numerar las páginas y representar correctamente las tablas, sin modificar la forma en que se redacta el contenido en Confluence.
+    Para resolverlo, creé desde cero una hoja de estilos CSS3 Paged Media de 591 líneas que Confluence aplica al exportar. Genera un índice paginado, mantiene una jerarquía coherente de títulos, numera las páginas y ajusta las tablas, sin cambiar la forma de redactar en Confluence.
   </p>
 
   <h2>Mi rol</h2>
   <p>
-    Diseñé y escribí la hoja de estilos de forma autónoma, con ayuda de IA para implementar y perfeccionar el CSS. Diagnostiqué los problemas de renderizado mediante pruebas, investigación y ensayo y error, incluidos algunos que solo aparecían en determinados motores de renderizado de PDF.
+    Diseñé la hoja de estilos de forma autónoma y utilicé IA para implementar y perfeccionar el CSS. Diagnostiqué los problemas de renderizado mediante pruebas e investigación, incluidos algunos que solo aparecían en determinados motores de renderizado de PDF.
   </p>
 
   <h2>Diagnóstico de un error real de renderizado</h2>
   <p>
-    Las tablas anchas, sobre todo las de seis o más columnas, se recortaban por el borde derecho al exportar las guías a PDF, incluso cuando se había definido que ocuparan todo el ancho disponible. Descubrí que Confluence imponía un ancho que algunos motores de PDF respetaban por encima de mis ajustes de CSS. Para solucionarlo, desarrollé reglas específicas que permitían ajustar las tablas al ancho de página y evitar que se cortara su contenido.
+    Las tablas anchas, sobre todo las de seis o más columnas, se recortaban por el borde derecho al exportar las guías a PDF, incluso cuando se había definido que ocuparan todo el ancho disponible. Descubrí que Confluence añadía a cada tabla un ancho fijo en píxeles que algunos motores de PDF respetaban por encima de mi hoja de estilos. Para solucionarlo, desarrollé reglas específicas que ajustaban las tablas al ancho de la página y evitaban que se cortara su contenido.
   </p>
 
 <div class="code-block"><pre><code class="language-css">/* Wide-table fix: Confluence injects an inline pixel width during PDF export,
@@ -209,7 +209,7 @@ table td, table th {
   font-size: 8pt !important;
 }</code></pre></div>
 
-  <p>La misma tabla de roles y permisos, de 4 columnas, antes y después de la corrección. En la exportación por defecto, las palabras se parten de forma poco natural porque las columnas son demasiado estrechas:</p>
+  <p>La misma tabla, de cuatro columnas, antes y después de la corrección. En la exportación por defecto, las columnas son tan estrechas que las palabras se parten de forma poco natural:</p>
 
   <div class="compare">
     <div class="compare-col before">
@@ -223,7 +223,7 @@ table td, table th {
       <span class="col-label">DESPUÉS</span>
       <figure>
         <img src="../../assets/images/css-table-after.png" alt="La misma tabla exportada con la hoja de estilos personalizada: ocupa todo el ancho de la página y no hay palabras cortadas">
-        <figcaption>Hoja de estilos personalizada: tabla a todo el ancho y ajuste de línea limpio</figcaption>
+        <figcaption>Hoja de estilos personalizada: tabla a todo el ancho, sin palabras partidas</figcaption>
       </figure>
     </div>
   </div>
@@ -270,7 +270,7 @@ div.toclvl0:before {
 
   <h2>Resultado</h2>
   <p>
-    Todas las guías exportadas siguen ahora la misma estructura de PDF paginado y con el diseño corporativo, sin tener que aplicar formato manualmente al contenido original. Las actualizaciones de versión también son simpleas: basta con cambiar el número de versión en una sola línea de CSS.
+    Todas las guías exportadas siguen ahora la misma estructura de PDF paginado y con el diseño corporativo, sin tener que aplicar formato manualmente al contenido original. Las actualizaciones de versión también son mas sencillas: basta con cambiar el número de versión en una sola línea de CSS.
   </p>
 
 </div>

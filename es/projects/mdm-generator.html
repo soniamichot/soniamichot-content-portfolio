@@ -156,27 +156,24 @@
 
   <h2>Contexto</h2>
   <p>
-    Los datos de referencia de la plataforma estaban documentados en dos archivos de Excel distintos que, con el tiempo, habían quedado incompletos y contenían información duplicada. Detecté este problema al revisar un ticket sin asignar: se trataba de documentación que normalmente mantenían los desarrolladores. Comprobar la existencia de una tabla y sus campos obligatorios y opcionales requería consultar y comparar ambos archivos manualmente.
+    Los datos de referencia de la plataforma estaban repartidos en dos archivos de Excel incompletos y con información duplicada, así que comprobar qué campos tenía una tabla obligaba a cruzar ambos a mano. Detecté el problema en un ticket sin asignar y me hice cargo de él, aunque no formaba parte de mis funciones.
   </p>
   <p>
-    Consolidé ambos archivos en un único catálogo de 149 tablas y desarrollé un script en Python que genera, a partir del archivo Excel, una página HTML independiente con función de búsqueda. El resultado es una herramienta de consulta para el día a día que no requiere ejecutar el script.
+    Consolidé ambos archivos en un único catálogo de 149 tablas y desarrollé un script en Python que lo convierte en una página HTML con buscador, lista para consultarse en el día a día.
   </p>
 
   <h2>Mi rol</h2>
   <p>
-    Diseñé la lógica para depurar los datos de los archivos originales: emparejar hojas que tenían nombres distintos, gestionar los datos que faltaban y excluir el contenido de uso interno. Utilicé IA para implementar y perfeccionar el código en Python.
+    Diseñé la lógica para depurar los datos de los archivos originales: relacionar cada tabla del catálogo con su hoja, aunque los nombres no coincidieran; completar o señalar los datos que faltaban, y excluir el contenido de uso interno. Utilicé IA para implementar y perfeccionar el código en Python.
   </p>
 
   <div class="callout">
-    El catálogo real contiene las tablas de referencia reales de la plataforma y no se puede compartir aquí. En su lugar, el ejemplo siguiente usa un catálogo ficticio de comercio electrónico con 12 tablas, procesado con el mismo script, que muestra la misma lógica y el mismo formato de salida.
+    Por motivos de confidencialidad, no se muestra el catálogo original. El ejemplo siguiente se ha generado con el mismo script a partir de un catálogo ficticio de comercio electrónico de 12 tablas, con la misma lógica y el mismo formato de salida.
   </div>
 
-  <h2>Asociar nombres de hoja que no coinciden</h2>
+  <h2>Relacionar cada tabla con su hoja</h2>
   <p>
-    Las pestañas del archivo Excel de origen no siempre coinciden con los nombres de las tablas del catálogo, ya sea por el límite de longitud de los nombres de las pestañas o por cambios en la nomenclatura a lo largo del tiempo. Una hoja específica, _Lists, contiene la correspondencia entre ambos nombres, por lo que el script no tiene que deducirla.
-  </p>
-  <p>
-    El script consulta primero la tabla de correspondencias y utiliza el nombre de catálogo indicado para cada hoja. Si una hoja no aparece en esa tabla, conserva su nombre original.
+    Los nombres de las hojas del archivo Excel de origen no siempre coinciden con los de las tablas del catálogo, ya sea por el límite de longitud que Excel impone a los nombres de hoja o por cambios de nomenclatura a lo largo del tiempo. Una hoja auxiliar, _Lists, recoge la correspondencia entre ambos nombres, así que el script no tiene que deducirla. Si una hoja no figura en ella, se mantiene su nombre original.
   </p>
 
   <div class="code-label">excel_to_html.py</div>
@@ -214,7 +211,7 @@ for sheet_name in excel_file.sheet_names:
             print(f"Skipping internal sheet: {sheet_name}")
             continue</code></pre></div>
 
-  <p>En la ejecución de prueba, el Excel de origen contiene 13 tablas. Una de ellas («Internal Pricing Config») está marcada como <code>static-internal</code> y se excluye automáticamente, de modo que quedan 12 en el catálogo publicado:</p>
+  <p>En el ejemplo, el Excel de origen contiene 13 tablas. Una de ellas («Internal Pricing Config») está marcada como <code>static-internal</code> y se excluye automáticamente, de modo que quedan 12 en el catálogo publicado:</p>
 
   <figure>
     <img src="../../assets/images/mdm-terminal-skip.png" alt="Salida de terminal en la que el script asocia nombres de hoja, encuentra 13 tablas y omite la hoja de uso interno">
@@ -230,12 +227,12 @@ for sheet_name in excel_file.sheet_names:
 
   <figure>
     <img src="../../assets/images/mdm-landing.png" alt="Página de inicio del catálogo MDM generado, con una cuadrícula de tarjetas de tablas con búsqueda e indicadores de impacto en pods">
-    <figcaption>Catálogo generado: cuadrícula de tablas con búsqueda (datos de ejemplo)</figcaption>
+    <figcaption>Catálogo generado: tarjetas de tablas con buscador (datos de muestra)</figcaption>
   </figure>
 
   <figure>
     <img src="../../assets/images/mdm-payment-method.png" alt="Vista de detalle de la tabla Payment Method, con el nombre de la tabla MDM, el acceso de lectura/escritura y una tabla completa de definiciones de campos">
-    <figcaption>Vista de detalle de una tabla: definiciones de campos con tipos, ejemplos e indicadores de obligatoriedad</figcaption>
+    <figcaption>Vista de detalle de una tabla: definición de cada campo, con su tipo, un ejemplo y si es obligatorio (datos de muestra)</figcaption>
   </figure>
 
 </div>

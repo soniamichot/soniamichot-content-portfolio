@@ -168,7 +168,7 @@
     Confluence Cloud doesn't provide a reliable way to export guides as fully formatted, paginated PDFs. Its default export has limited control over page breaks, headers and footers, automatic numbering, and wide tables.
   </p>
   <p>
-    I built a CSS3 Paged Media stylesheet from scratch, 591 lines long, that Confluence applies during PDF export. It gives every guide a paginated table of contents, consistent heading hierarchy, page numbering, and reliable table rendering, without changing how anyone writes content in Confluence.
+    To solve this, I built a 591-line CSS3 Paged Media stylesheet from scratch that Confluence applies on export. It generates a paginated table of contents, keeps a consistent heading hierarchy, numbers pages, and fits tables to the page, while authors keep writing in Confluence as usual.
   </p>
 
   <h2>My role</h2>
@@ -207,7 +207,7 @@ table td, table th {
   font-size: 8pt !important;
 }</code></pre></div>
 
-  <p>The same 4-column role/permissions table before and after the fix. In the default export, words break awkwardly because the columns are too narrow:</p>
+  <p>The same 4-column table before and after the fix. In the default export, words break awkwardly because the columns are too narrow:</p>
 
   <div class="compare">
     <div class="compare-col before">
