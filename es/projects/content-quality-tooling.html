@@ -167,7 +167,7 @@
 
   <h2>Corrección de errores de codificación</h2>
   <p>
-    El contenido migrado entre plataformas a veces contenía caracteres dañados por problemas de codificación. Estos errores, conocidos como *mojibake*, eran difíciles de detectar y corregir manualmente en grandes volúmenes de contenido. Creé una herramienta en Python que utiliza la API REST de Confluence para localizar y corregir estos errores en un espacio o en una jerarquía de páginas.
+    El contenido migrado entre plataformas a veces contenía caracteres dañados por problemas de codificación. Estos errores, conocidos como <em>mojibake</em>, eran difíciles de detectar y corregir manualmente en grandes volúmenes de contenido. Creé una herramienta en Python que utiliza la API REST de Confluence para localizar y corregir estos errores en un espacio o en una jerarquía de páginas.
   </p>
   <p>
     Como la herramienta escribe los cambios en páginas publicadas de Confluence, la seguridad fue una prioridad. Un modo de simulación (dry-run) muestra una vista previa de cada cambio antes de aplicarlo, y un paso de protección evita que los reemplazos de texto afecten a los bloques de código, los paneles y otras macros estructuradas.
