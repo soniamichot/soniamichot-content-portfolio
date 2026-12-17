@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Information Architecture &amp; Quality Audit — Sonia Michot Roberto</title>
+<title>Customer Documentation Portal: Information Architecture, Search Optimization &amp; Access Control — Sonia Michot Roberto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -56,6 +56,14 @@
 
   p { color: var(--ink-soft); max-width: var(--max-text); margin: 0 0 1.1rem 0; }
   strong { color: var(--ink); }
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82em;
+    background: var(--sidebar-bg);
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    color: var(--ink);
+  }
 
   table {
     border-collapse: collapse;
@@ -78,7 +86,7 @@
     background: var(--sidebar-bg);
   }
 
-  .callout {
+  .note {
     background: var(--sidebar-bg);
     border-left: 3px solid var(--accent);
     padding: 0.9rem 1.1rem;
@@ -87,11 +95,13 @@
     margin: 1.5rem 0;
     max-width: var(--max-text);
   }
+  .note p { font-size: 0.9rem; margin-bottom: 0.6rem; }
+  .note p:last-child { margin-bottom: 0; }
 
   ul { color: var(--ink-soft); max-width: var(--max-text); padding-left: 1.2rem; }
   li { margin-bottom: 0.5rem; }
 
-    /* ---------- Top bar + language switch ---------- */
+  /* ---------- Top bar + language switch ---------- */
   .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
   .topbar .back-link { margin-bottom: 0; }
   .lang-switch { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); margin: 0; white-space: nowrap; }
@@ -104,47 +114,96 @@
 <div class="page">
 
   <div class="topbar">
-  <a class="back-link" href="../index.html">← Back to portfolio</a>
-  <p class="lang-switch" aria-label="Language"><span aria-current="true">EN</span> | <a href="../es/projects/customer-portal-ia-audit.html" lang="es" hreflang="es">ES</a></p>
-</div>
+    <a class="back-link" href="../index.html">← Back to portfolio</a>
+    <p class="lang-switch" aria-label="Language"><span aria-current="true">EN</span> | <a href="../es/projects/customer-portal-ia-audit.html" lang="es" hreflang="es">ES</a></p>
+  </div>
 
-  <h1>Information Architecture &amp; Quality Audit</h1>
+  <h1>Customer Documentation Portal: Information Architecture, Search Optimization &amp; Access Control</h1>
   <div class="tags">
-    <span class="tag">#content-strategy</span>
     <span class="tag">#information-architecture</span>
+    <span class="tag">#taxonomy</span>
+    <span class="tag">#access-control</span>
+    <span class="tag">#on-site-seo</span>
     <span class="tag">#content-audit</span>
   </div>
 
-  <h2>Content structure across documentation</h2>
-  <p>
-    I have organised technical documentation across different platforms to make information easier to find, understand and use.  </p>
+  <h2>Context</h2>
+    <p>
+      A Zoomin customer portal hosted the end-user documentation for a product suite with four modules, shared guides, and several legacy products. The portal had three main challenges:
+    </p>
+    <ul>
+      <li>Current and legacy products were mixed within the same categories.</li>
+      <li>Customers searching for a legacy product name could not find its current equivalent.</li>
+      <li>Each customer could only see the modules they had licensed, so access had to match each licence.</li>
+    </ul>
+    <p>
+      The goal was to help customers find answers on their own instead of having to contact support.
+    </p>
 
+  <h2>My role</h2>
+  <p>
+    I was the sole technical writer for this product suite and collaborated with writers from other product lines on the shared portal. My work covered taxonomy, access rules, publishing, search optimization, and content quality.
+  </p>
+
+  <h2>Information architecture and taxonomy</h2>
   <ul>
-    <li>Set the order and hierarchy of chapters in technical guides.</li>
-    <li>Organised guides and knowledge bases across Confluence, SharePoint and Zoomin.</li>
-    <li>Helped organise internal developer documentation in Confluence by topic and team.</li>
-    <li>Combined several technical approaches to the same subject into one clear structure for the official guides.</li>
-    <li>Contributed to the taxonomy and label scheme used to classify guides in Zoomin.</li>
+    <li>Helped define the content taxonomy (the subject scheme in Zoomin) used to classify documentation by product, content type, and audience.</li>
+    <li>Compared three approaches to organizing current and legacy products: by business area, by product and version, and a hybrid of the two.</li>
+    <li>Recommended the hybrid approach: content is grouped by business area (such as network monitoring), while product, version, and legacy relationships remain visible.</li>
   </ul>
 
-  <h2>Case study: customer documentation portal</h2>
+  <h2>Access control and publishing</h2>
+  <ul>
+    <li>Helped define the content role groups (CRGs) that determine which documentation customers can access based on their licensed modules, and configure user permissions.</li>
+    <li>Published Confluence content via SFTP and uploaded tagged PDF guides for legacy products.</li>
+    <li>Published release notes on the Zoomin portal and featured the key new functionality of each release on the portal homepage.</li>
+  </ul>
+
+  <div class="note">
+    <p><strong>Problem solved: customers could not access shared guides</strong></p>
+    <p>Customers with a single module could not access the admin guide or release notes because these documents were tagged with multiple modules, and the platform only shows a document when the user has access to every tag.</p>
+    <p>I documented the root cause and worked with the team to compare three possible solutions in a decision matrix.</p>
+  </div>
+
+  <h2>Search optimization (on-site SEO)</h2>
+  <ul>
+    <li>Applied SEO principles to the portal's internal search, using analytics on search terms and content views to identify content gaps.</li>
+    <li>Created targeted articles and optimized titles using keyword research to reflect the terms customers actually search for.</li>
+    <li>Configured search synonyms to help customers find relevant content even when using different terms, such as legacy product names.</li>
+    <li>Reported issues with the portal's AI answers, including the lack of PDF content indexing, and worked with the team to resolve them.</li>
+  </ul>
+
+  <h2>Quality audit</h2>
   <p>
-    The portal had content from several generations of products. Customers searching for an old product name often could not find its current equivalent, and active and retired products were mixed in the same categories.
+    I audited the live portal and reported issues with content quality, duplicate and outdated content, tagging, and navigation. For example:
   </p>
+  <ul>
+    <li>An unreviewed internal article was published to customers, even though a validated version existed elsewhere.</li>
+    <li>The same knowledge base was available in two versions, with no indication of which was current.</li>
+    <li>Two knowledge bases for different products shared tags, so each displayed the other's articles, making it harder for customers to find the right information.</li>
+  </ul>
   <p>
-    I reviewed the portal's information architecture, identified issues with search, navigation and content organization, and evaluated different ways to organise current and legacy products (by business function, by product and version, or a hybrid of the two). I recommended the hybrid approach because it organises the portal by function while keeping product, version and legacy relationships.
-  </p>
-  <p>
-    I also audited the live portal and identified issues with content quality, duplicate and outdated content, and navigation. For example, an unreviewed internal article was published on the customer portal even though a validated version existed elsewhere. Two versions of the same knowledge base were also live, with no indication of which was current.
-  </p>
-  <p>
-    For each issue, I documented the problem, its likely cause, a proposed fix and who should address it. I shared the audit results with the relevant teams to help them prioritize improvements.
+    For each issue, I documented the cause, a recommended fix, and the team responsible for implementing it. I shared the findings with the relevant teams to help them prioritize improvements.
   </p>
 
   <h2>Result</h2>
   <p>
-    The audit gave the teams a clearer picture of the portal's issues, along with practical recommendations for improving its structure, content and navigation.
+    Customers could find the documentation they needed more easily through a clearer content structure and improved search, while seeing only the content covered by their licence.
   </p>
+  <p>
+    The audit also gave the teams a prioritized list of recommendations to address issues with content quality, structure, and navigation.
+  </p>
+
+  <h3>Platforms &amp; tools</h3>
+  <p>Zoomin · Confluence · SharePoint · SFTP · XML and YAML configuration files · Portal analytics</p> 
+
+  <h2>Other information architecture work</h2>
+  <ul>
+    <li>Set the order and hierarchy of chapters in technical guides.</li>
+    <li>Organized guides and knowledge bases across Confluence, SharePoint, and Zoomin.</li>
+    <li>Helped organize internal developer documentation in Confluence by topic and team.</li>
+    <li>Combined several technical approaches to the same subject into one clear structure for the official guides.</li>
+  </ul>
 
 </div>
 </body>
