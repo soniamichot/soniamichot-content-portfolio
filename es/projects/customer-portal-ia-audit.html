@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arquitectura de la información y auditoría de calidad — Sonia Michot Roberto</title>
+<title>Portal de clientes: arquitectura de la información, optimización de búsquedas y control de acceso — Sonia Michot Roberto</title>
 <link rel="alternate" hreflang="en" href="https://soniamichot.github.io/soniamichot-content-portfolio/projects/customer-portal-ia-audit.html">
 <link rel="alternate" hreflang="es" href="https://soniamichot.github.io/soniamichot-content-portfolio/es/projects/customer-portal-ia-audit.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +100,18 @@
   .lang-switch a { text-decoration: none; }
   .lang-switch a:hover { text-decoration: underline; }
   .lang-switch [aria-current="true"] { color: var(--ink); font-weight: 500; }
+
+  .note {
+    background: var(--sidebar-bg);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 1.5rem 0;
+    max-width: var(--max-text);
+  }
+  .note p { font-size: 0.9rem; margin-bottom: 0.6rem; }
+  .note p:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -110,43 +122,93 @@
     <p class="lang-switch" aria-label="Idioma"><a href="../../projects/customer-portal-ia-audit.html" lang="en" hreflang="en">EN</a> | <span aria-current="true">ES</span></p>
   </div>
 
-  <h1>Arquitectura de la información y auditoría de calidad</h1>
+  <h1>Portal de clientes: arquitectura de la información, optimización de búsquedas y control de acceso</h1>
   <div class="tags">
-    <span class="tag">#estrategia-de-contenidos</span>
     <span class="tag">#arquitectura-de-la-información</span>
+    <span class="tag">#taxonomía</span>
+    <span class="tag">#control-de-acceso</span>
+    <span class="tag">#seo-interno</span>
     <span class="tag">#auditoría-de-contenidos</span>
   </div>
 
-  <h2>Organización de contenidos</h2>
+  <h2>Contexto</h2>
   <p>
-    He organizado documentación técnica en distintas plataformas para que la información resulte más fácil de encontrar, entender y usar.
+    La documentación de usuario de una línea de productos se centralizaba en un portal de Zoomin. Incluía documentación para cuatro módulos, guías comunes a varios módulos y varios productos descatalogados. El portal presentaba tres problemas principales:
+  </p>
+  <ul>
+    <li>La documentación de productos actuales y antiguos se mezclaba en las mismas categorías.</li>
+    <li>Los clientes que buscaban documentación por el nombre de un producto antiguo no encontraban fácilmente su equivalente actual.</li>
+    <li>Cada cliente solo podía acceder a la documentación de los módulos incluidos en su licencia, por lo que era necesario configurar los permisos de acceso en función de cada licencia.</li>
+  </ul>
+  <p>
+    El objetivo era que los clientes pudieran resolver sus dudas y problemas sin tener que recurrir al equipo de soporte.
   </p>
 
+  <h2>Mi rol</h2>
+  <p>
+    Fui la única redactora técnica de esta línea de productos y colaboré con los equipos de redacción de otras líneas de producto que también contribuían al portal. Mi trabajo incluía la organización de los contenidos, la configuración de accesos, la publicación de documentación, la mejora del buscador interno y la revisión de la calidad de los contenidos.
+  </p>
+
+  <h2>Arquitectura de la información y taxonomía</h2>
   <ul>
-    <li>Definí el orden y la jerarquía de los capítulos de las guías técnicas.</li>
-    <li>Organicé guías y bases de conocimiento en Confluence, SharePoint y Zoomin.</li>
-    <li>Ayudé a organizar la documentación interna para desarrolladores en Confluence, por temas y por equipos.</li>
-    <li>Integré distintos enfoques técnicos sobre un mismo tema en una estructura clara para las guías oficiales.</li>
+    <li>Definí de la estructura de clasificación de Zoomin (subject scheme), que permite organizar la documentación por producto, tipo de contenido y audiencia.</li>
+    <li>Diseñé y comparé tres formas de organizar la documentación de los productos actuales y antiguos: por área de negocio, por producto y versión, o mediante una combinación de ambas.</li>
+    <li>Recomendé un enfoque híbrido: agrupar los contenidos por área de negocio (por ejemplo, monitorización de redes), manteniendo visible la relación entre productos, versiones y productos antiguos.</li>
   </ul>
 
-  <h2>Caso práctico: portal de documentación para clientes</h2>
+  <h2>Control de acceso y publicación de contenido</h2>
+  <ul>
+    <li>Colaboré en la definición de los grupos de acceso (CRG), que determinan a qué documentación puede acceder cada cliente en función de los módulos incluidos en su licencia, y en la configuración de los permisos de usuario.</li>
+    <li>Publiqué documentación de Confluence mediante SFTP y cargué guías en PDF de productos antiguos, con las etiquetas de clasificación.</li>
+    <li>Cargaba las notas de versión en el portal y destacaba las principales novedades de cada lanzamiento en la página de inicio.</li>
+  </ul>
+
+  <div class="note">
+    <p><strong>Caso real: problema de acceso a la documentación compartida</strong></p>
+    <p>Los clientes que solo tenían un módulo contratado no podían acceder a las guías comunes ni a las notas de versión debido a un problema con el sistema de etiquetado: la plataforma solo mostraba los documentos cuando el usuario tenía permisos para todos los módulos asociados a sus etiquetas.</p>
+    <p>Documenté la causa del problema y elaboré una matriz de decisión para comparar tres posibles soluciones junto con el equipo.</p>
+  </div>
+
+  <h2>Optimización de búsquedas (SEO interno)</h2>
+  <ul>
+    <li>Apliqué principios de SEO al buscador interno del portal: usé las analíticas de búsquedas y visitas a los contenidos para detectar necesidades de información no cubiertas.</li>
+    <li>Redacté artículos para cubrir las necesidades de información detectadas y optimicé los títulos de la documentación mediante una investigación de palabras clave basada en los términos que utilizaban los clientes en sus búsquedas.</li>
+    <li>Configuré sinónimos en el buscador para que los clientes pudieran encontrar contenido relevante aunque utilizaran términos diferentes, como los nombres de productos antiguos.</li>
+    <li>Detecté e informé de problemas en las respuestas generadas por la IA del portal, entre ellos la falta de indexación del contenido de los archivos PDF, y colaboré con el equipo para resolverlos.</li>
+  </ul>
+
+  <h2>Auditoría de calidad</h2>
   <p>
-   El portal reunía contenido de varias generaciones de productos. Los clientes que buscaban el nombre de un producto antiguo a menudo no encontraban su equivalente actual, y los productos vigentes y los descatalogados aparecían mezclados en las mismas categorías.
+    Audité el portal tal como lo veían los clientes e informé de problemas de calidad, duplicidad y vigencia de la documentación, así como de etiquetado y navegación. Por ejemplo:
   </p>
+  <ul>
+    <li>Publicación de artículos internos sin revisar, a pesar de que existían versiones validadas en otros espacios.</li>
+    <li>Disponibilidad de dos versiones de una misma base de conocimientos, sin indicar cuál era la vigente.</li>
+    <li>Etiquetado compartido entre bases de conocimientos de distintos productos, lo que provocaba que cada una mostrara también los artículos de la otra y dificultaba a los clientes encontrar la información adecuada.</li>
+  </ul>
   <p>
-    Revisé la arquitectura de la información del portal, identifiqué problemas de búsqueda, navegación y organización del contenido, y evalué distintas formas de estructurar los productos vigentes y los descatalogados (por función de negocio, por producto y versión, o mediante un enfoque híbrido que combina ambas). Recomendé el enfoque híbrido porque organiza el portal por función sin perder las relaciones entre productos, versiones y productos descatalogados.
-  </p>
-  <p>
-    También audité el portal publicado e identifiqué problemas de calidad, de contenido duplicado u obsoleto y de navegación. Entre ellos destacaban la publicación de artículos internos sin revisar en el portal para clientes, pese a existir versiones validadas en otras ubicaciones, y la presencia de versiones duplicadas de una misma base de conocimiento, sin indicar cuál era la vigente.
-  </p>
-  <p>
-    Para cada problema documenté la causa probable, una posible solución y el equipo responsable de aplicarla.
+    Para cada problema documenté la causa, propuse una solución e indiqué quién debía aplicarla. Después compartí los resultados con los equipos implicados para que pudieran priorizar las mejoras.
   </p>
 
   <h2>Resultado</h2>
   <p>
-    La auditoría permitió a los equipos tener una visión más clara de los problemas del portal y contar con recomendaciones prácticas para mejorar la estructura, el contenido y la navegación.
+    Gracias a una estructura de contenidos más clara y a una búsqueda mejorada, los clientes encontraban con más facilidad la información que necesitaban. Además, cada cliente veía exactamente la documentación de los módulos que tenía contratados.
   </p>
+  <p>
+    
+
+  </p>
+
+  <h3>Plataformas y herramientas</h3>
+  <p>Zoomin · Confluence · SharePoint · SFTP · archivos de configuración XML y YAML · Analíticas del portal</p>
+
+  <h2>Otros trabajos de arquitectura de la información</h2>
+  <ul>
+    <li>Definición del orden y la jerarquía de los capítulos de las guías técnicas.</li>
+    <li>Organicé guías y bases de conocimiento en Confluence, SharePoint y Zoomin.</li>
+    <li>Apoyo en la organización, en Confluence, de la documentación interna del equipo de desarrollo por temas y áreas.</li>
+    <li>Unificación de distintos enfoques técnicos sobre un mismo tema en una estructura clara para las guías oficiales.</li>
+  </ul>
 
 </div>
 </body>
